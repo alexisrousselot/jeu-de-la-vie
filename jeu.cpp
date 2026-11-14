@@ -1,6 +1,7 @@
 #include <iostream>
 #include <thread>
 #include <chrono>
+#include <vector>
 
 using namespace std;
 
@@ -11,6 +12,7 @@ class Cellule
     bool Vivant;
 
     public:
+    
     //getter
     bool getCellule()
     {
@@ -21,28 +23,22 @@ class Cellule
     {
         Vivant=state;
     }
+   
+    //constructeur
+    Cellule(){Vivant=false;}
 };
 
 //classe jeu
-class jeu
+class Grille
 {
     public:
     static constexpr int LARGEUR = 10;
     static constexpr int HAUTEUR = 5;
-    bool grille[LARGEUR][HAUTEUR];
-
-    //constructeur jeu
-    jeu()
-    {
-        for(int j=0;j<HAUTEUR;j++)
-        {
-            for(int i=0;i<LARGEUR;i++)
-            {
-                grille[i][j]=false;
-            }//for j
-
-        }//for i
-    }
+    // bool grille[LARGEUR][HAUTEUR];
+    vector<vector<Cellule>> cellule;
+    
+    //constructeur de la grille --> Crée un tableau de 'LARGEUR' colonnes, contenant chacune 'HAUTEUR' lignes
+    Grille(){cellule = vector<vector<Cellule>>(LARGEUR, vector<Cellule>(HAUTEUR));}
 
     //affichage de la grille
     void afficher() 
@@ -52,7 +48,7 @@ class jeu
         {
             for(int i=0;i<LARGEUR;i++)
             {
-                if (grille[i][j] == false) 
+                if (cellule[i][j].getCellule() == false) 
                 {
                     cout << "□ " ;
                 }
@@ -70,9 +66,9 @@ class jeu
     //creation du motif
     void motif()
     {
-        grille[3][2] = true;
-        grille[4][2] = true;
-        grille[5][2] = true;  
+        cellule[3][2].setCellule(true);
+        cellule[4][2].setCellule(true);
+        cellule[5][2].setCellule(true); 
     }
 
     //calcul du nombre de voisins
@@ -92,7 +88,7 @@ class jeu
             
                 
                 if(i==0 && j==0) {continue;}
-                if(grille[X][Y]==true)
+                if(cellule[X][Y].getCellule() ==true)
                 {
                     nb_voisin ++ ;           
                 }
@@ -105,36 +101,30 @@ class jeu
     
     void evolution()
     {
-        bool grille_temp[LARGEUR][HAUTEUR];
+        vector<vector<Cellule>> grille_temp = cellule;
         for(int j=0;j<HAUTEUR;j++)
         {
             for(int i=0;i<LARGEUR;i++)
             {
                 int nb_voisin = calcul_voisin(i,j);
                 
-                if (grille[i][j]==true) //si la cellule est vivante
+                if (cellule[i][j].getCellule() == true) //si la cellule est vivante
                 {
-                    if (nb_voisin == 2 || nb_voisin ==3) {grille_temp[i][j] = true;} //reste vivante
-                    else {grille_temp[i][j] = false;} //meurt 
+                    if (nb_voisin == 2 || nb_voisin ==3) {grille_temp[i][j].setCellule(true) ;} //reste vivante
+                    else {grille_temp[i][j].setCellule(false);} //meurt 
                 }
                 
                 else //si la cellule est morte
                 {
-                    if (nb_voisin == 3) {grille_temp[i][j] = true;} //deviens vivante
-                    else {grille_temp[i][j] = false;} //reste morte 
+                    if (nb_voisin == 3) {grille_temp[i][j].setCellule(true);} //deviens vivante
+                    else {grille_temp[i][j].setCellule(false);} //reste morte 
                 }
 
             }//for j
 
         }//for i
         
-        for(int j=0;j<HAUTEUR;j++)
-        {
-            for(int i=0;i<LARGEUR;i++)
-            {  
-            grille[i][j] = grille_temp[i][j];
-            } 
-        }
+        cellule = grille_temp;
     }
  
 };//class
@@ -147,7 +137,7 @@ int  main()
     cout << "-------------------" << endl;  
 
 
-    jeu game;
+    Grille game;
     //grille oriiginale vide
     game.afficher();
 
