@@ -1,5 +1,27 @@
 #include <iostream>
+#include <thread>
+#include <chrono>
+
 using namespace std;
+
+// Class Cellule
+class Cellule
+{
+    private:
+    bool Vivant;
+
+    public:
+    //getter
+    bool getCellule()
+    {
+        return Vivant;
+    }
+    //setter
+    void setCellule(bool state)
+    {
+        Vivant=state;
+    }
+};
 
 //classe jeu
 class jeu
