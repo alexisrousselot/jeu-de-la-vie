@@ -1,6 +1,7 @@
 #include <iostream>
 using namespace std;
 
+//classe jeu
 class jeu
 {
     public:
