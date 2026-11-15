@@ -10,7 +10,7 @@
                 "-defterm",
                 "-no-start",
                 "-c",
-                "cd /c/DEV/jeu-de-la-vie && /ucrt64/bin/g++ -fdiagnostics-color=always -g -std=c++17 main.cpp cellule.cpp grille.cpp jeu.cpp -o jeu_de_la_vie.exe"
+                "cd /c/DEV/jeu-de-la-vie && /ucrt64/bin/g++ -fdiagnostics-color=always -g -std=c++17 main.cpp cellule.cpp grille.cpp jeu.cpp fichier.cpp -o jeu_de_la_vie.exe"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -20,9 +20,32 @@
             ],
             "group": {
                 "kind": "build",
-                "isDefault": true
+                "isDefault": false
             },
             "detail": "Compile le projet Game of Life via MSYS2/ucrt64."
+        },
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++.exe générer le fichier actif",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${file}",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+            ],
+            "options": {
+                "cwd": "C:/msys64/ucrt64/bin"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Tâche générée par le débogueur."
         }
     ]
 }
