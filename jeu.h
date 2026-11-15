@@ -8,6 +8,6 @@ class Jeu
     Grille grille;
 
     public:
-    Jeu(int d);
+    Jeu(int d, int l, int h);
     void executer();
 };

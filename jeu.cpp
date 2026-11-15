@@ -6,7 +6,11 @@
 
 using namespace std;
 
-Jeu::Jeu(int d){delai=d;}
+Jeu::Jeu(int d, int l, int h)
+{
+    delai = d;
+    grille = Grille(l, h);
+}
 
 void Jeu :: executer()
     {

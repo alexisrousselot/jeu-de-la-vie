@@ -15,7 +15,7 @@ int  main()
     cout << "Jeu de la Vie" << endl;  
     cout << "-------------------" << endl;  
 
-    Jeu game(1000);//definition du delai en ms
+    Jeu game(1000,10,5);//definition du delai en ms
     game.executer();
 
 return 0;

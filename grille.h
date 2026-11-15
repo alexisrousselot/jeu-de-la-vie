@@ -6,14 +6,15 @@ using namespace std;
 class Grille
 {
     private:
-    static constexpr int LARGEUR = 10;
-    static constexpr int HAUTEUR = 5;
+    int LARGEUR ;
+    int HAUTEUR ;
     vector<vector<Cellule>> cellule;
     int calcul_voisin(int x,int y);
     
     public:
     //constructeur
-    Grille();
+    Grille() = default;
+    Grille(int l,int h);
 
     void afficher();
     void motif();

@@ -6,7 +6,13 @@
 using namespace std;
 
 //constructeur
- Grille :: Grille(){cellule = vector<vector<Cellule>>(LARGEUR, vector<Cellule>(HAUTEUR));}
+ Grille :: Grille(int l, int h)
+ {
+    LARGEUR = l;
+    HAUTEUR = h;
+    cellule = vector<vector<Cellule>>(l, vector<Cellule>(h));
+ }
+
 
 //affichage de la grille
 void Grille :: afficher() 
@@ -39,7 +45,7 @@ void Grille :: motif()
     {
         cellule[3][2].setCellule(true);
         cellule[4][2].setCellule(true);
-        cellule[5][2].setCellule(true); 
+        cellule[2][2].setCellule(true); 
     }
 
 //calcul du nombre de voisins
