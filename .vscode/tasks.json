@@ -1,18 +1,19 @@
 {
+    "version": "2.0.0",
     "tasks": [
         {
-            "type": "cppbuild",
-            "label": "C/C++: g++.exe générer le fichier actif",
-            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "label": "Compiler le projet",
+            "type": "shell",
+            "command": "C:\\msys64\\msys2_shell.cmd",
             "args": [
-                "-fdiagnostics-color=always",
-                "-g",
-                "${file}",
-                "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "-ucrt64",
+                "-defterm",
+                "-no-start",
+                "-c",
+                "cd /c/DEV/jeu-de-la-vie && /ucrt64/bin/g++ -fdiagnostics-color=always -g -std=c++17 main.cpp cellule.cpp grille.cpp jeu.cpp -o jeu_de_la_vie.exe"
             ],
             "options": {
-                "cwd": "C:\\msys64\\ucrt64\\bin"
+                "cwd": "${workspaceFolder}"
             },
             "problemMatcher": [
                 "$gcc"
@@ -21,8 +22,7 @@
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Tâche générée par le débogueur."
+            "detail": "Compile le projet Game of Life via MSYS2/ucrt64."
         }
-    ],
-    "version": "2.0.0"
+    ]
 }
