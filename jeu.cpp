@@ -43,18 +43,21 @@ class Grille
     //affichage de la grille
     void afficher() 
     {
+        cout << "\033[H\033[J"<< flush;
         for(int j=0;j<HAUTEUR;j++)
-
         {
             for(int i=0;i<LARGEUR;i++)
             {
                 if (cellule[i][j].getCellule() == false) 
                 {
-                    cout << "□ " ;
+                   
+                    //cout << "□ " ;
+                   cout << "0 " ;
                 }
                 else 
                 {
-                    cout << "■ " ;
+                   // cout << "■ " ;
+                    cout << "1 " ;
                 }
                 
             }//for j
@@ -130,24 +133,43 @@ class Grille
 };//class
 
 
+
+// Class Jeu
+class Jeu
+{
+private:
+int delai;
+Grille grille;
+
+public:
+Jeu(int d){delai=d;}
+
+void executer()
+    {
+    grille.motif();
+    int iteration=0;   
+    while(1)
+        {
+        
+            grille.evolution();
+            grille.afficher();
+            cout<<endl; 
+            cout  <<"ITERATION  = "<<iteration<<endl;
+            this_thread::sleep_for(chrono::milliseconds(delai));
+            iteration++;
+        }
+    }
+};
+
+
 int  main()
 {
-
+    
     cout << "Jeu de la Vie" << endl;  
     cout << "-------------------" << endl;  
 
-
-    Grille game;
-    //grille oriiginale vide
-    game.afficher();
-
-    //motif d'entrée
-    game.motif();
-    game.afficher();
-
-    //motif calculé
-    game.evolution();
-    game.afficher();
+    Jeu game(1000);//definition du delai en ms
+    game.executer();
 
 return 0;
 }
