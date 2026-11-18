@@ -13,6 +13,16 @@ using namespace std;
     cellule = vector<vector<Cellule>>(l, vector<Cellule>(h));
  }
 
+Grille::Grille(int largeur, int hauteur, const vector<vector<int>>& matrice)
+    : LARGEUR(largeur), HAUTEUR(hauteur),
+      cellule(largeur, vector<Cellule>(hauteur))
+{
+    for (int y = 0; y < hauteur; ++y) {
+        for (int x = 0; x < largeur; ++x) {
+            cellule[x][y].setCellule(matrice[y][x] == 1);
+        }
+    }
+}
 
 //affichage de la grille
 void Grille :: afficher() 
@@ -25,13 +35,13 @@ void Grille :: afficher()
                 if (cellule[i][j].getCellule() == false) 
                 {
                    
-                    //cout << "□ " ;
-                   cout << "0 " ;
+                    cout << "\u2591\u2591" ;//affichage d'un carré vide
+                   //cout << "0 " ;
                 }
                 else 
                 {
-                   // cout << "■ " ;
-                    cout << "1 " ;
+                    cout << "\u2588\u2588" ;//affichage d'un carré plein
+                    //cout << "1 " ;
                 }
                 
             }//for j
@@ -49,7 +59,7 @@ void Grille :: motif()
     }
 
 //calcul du nombre de voisins
-int Grille :: calcul_voisin(int x,int y)
+int Grille :: calcul_voisin(int x,int y)// 
     {
         
         int nb_voisin=0;
@@ -59,13 +69,13 @@ int Grille :: calcul_voisin(int x,int y)
            
             for(int i=-1;i<=1;i++)
             {
-                int X=(x+i+LARGEUR)%LARGEUR;
+                int X=(x+i+LARGEUR)%LARGEUR;//on utilise le modulo pour que la grille soit torique
                 
                 int Y=(y+j+HAUTEUR)%HAUTEUR;
             
-                
+                //on ne compte pas la cellule elle meme
                 if(i==0 && j==0) {continue;}
-                if(cellule[X][Y].getCellule() ==true)
+                if(cellule[X][Y].getCellule() ==true)//
                 {
                     nb_voisin ++ ;           
                 }

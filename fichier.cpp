@@ -39,14 +39,15 @@ bool Fichier::lire() {
         cerr << "Impossible d'ouvrir le fichier !" << endl;
         return false;
     }
+    
 }
 
 // --- Implémentation des Getters (inchangés) ---
-int Fichier::getLignes() const {
+int Fichier::getLignes() const {//
     return lignes;
 }
 
-int Fichier::getColonnes() const {
+int Fichier::getColonnes() const { //
     return colonnes;
 }
 

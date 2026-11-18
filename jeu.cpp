@@ -7,14 +7,19 @@
 using namespace std;
 
 Jeu::Jeu(int d, int l, int h)
+    : delai(d), grille(l, h)
 {
-    delai = d;
-    grille = Grille(l, h);
+    grille.motif();
+}
+
+Jeu::Jeu(int d, int lignes, int colonnes,
+         const vector<vector<int>>& matrice)
+    : delai(d), grille(colonnes, lignes, matrice)
+{
 }
 
 void Jeu :: executer()
     {
-    grille.motif();
     int iteration=0;   
     while(1)
         {

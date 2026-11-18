@@ -2,41 +2,26 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Compiler le projet",
-            "type": "shell",
-            "command": "C:\\msys64\\msys2_shell.cmd",
-            "args": [
-                "-ucrt64",
-                "-defterm",
-                "-no-start",
-                "-c",
-                "cd /c/DEV/jeu-de-la-vie && /ucrt64/bin/g++ -fdiagnostics-color=always -g -std=c++17 main.cpp cellule.cpp grille.cpp jeu.cpp fichier.cpp -o jeu_de_la_vie.exe"
-            ],
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
-            "problemMatcher": [
-                "$gcc"
-            ],
-            "group": {
-                "kind": "build",
-                "isDefault": false
-            },
-            "detail": "Compile le projet Game of Life via MSYS2/ucrt64."
-        },
-        {
             "type": "cppbuild",
-            "label": "C/C++: g++.exe générer le fichier actif",
+            "label": "Compiler le projet",
             "command": "C:/msys64/ucrt64/bin/g++.exe",
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
-                "${file}",
+                "-std=c++17",
+                "${workspaceFolder}/main.cpp",
+                "${workspaceFolder}/cellule.cpp",
+                "${workspaceFolder}/grille.cpp",
+                "${workspaceFolder}/jeu.cpp",
+                "${workspaceFolder}/fichier.cpp",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${workspaceFolder}/jeu_de_la_vie.exe"
             ],
             "options": {
-                "cwd": "C:/msys64/ucrt64/bin"
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
             },
             "problemMatcher": [
                 "$gcc"
@@ -45,7 +30,7 @@
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Tâche générée par le débogueur."
+            "detail": "Compile tous les fichiers du projet."
         }
     ]
 }

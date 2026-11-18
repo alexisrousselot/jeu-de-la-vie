@@ -8,13 +8,14 @@ class Grille
     private:
     int LARGEUR ;
     int HAUTEUR ;
-    vector<vector<Cellule>> cellule;
+    vector<vector<Cellule>> cellule;//
     int calcul_voisin(int x,int y);
     
     public:
     //constructeur
     Grille() = default;
     Grille(int l,int h);
+    Grille(int largeur, int hauteur, const vector<vector<int>>& matrice);
 
     void afficher();
     void motif();
