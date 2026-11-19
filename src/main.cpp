@@ -18,6 +18,10 @@ int  main()
     string nomfichier;
     cout << "entrer le nom du fichier source : ";
     cin >> nomfichier;
+    cout << "entrer le delai (en ms) : ";
+    
+    int delai;
+    cin >> delai;
     Fichier f(nomfichier);
     
     // lire() charge les dimensions et les cellules dans f.
@@ -31,7 +35,7 @@ int  main()
     int colonnes = f.getColonnes();
     vector<vector<int>> matrice = f.getMatrice();
 
-    Jeu game(500, lignes, colonnes, matrice);
+    Jeu game(delai, lignes, colonnes, matrice);
     // definition du delai, et de la taille
     game.executer();
 
