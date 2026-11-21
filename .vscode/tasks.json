@@ -16,7 +16,40 @@
                 "${workspaceFolder}/src/afficheur.cpp",
                 "${workspaceFolder}/src/jeu.cpp",
                 "${workspaceFolder}/src/fichier.cpp",
+                "-DSFML_STATIC",
                 "-static",
+                "-pthread",
+                "-Wl,--start-group",
+                "-lsfml-graphics-s",
+                "-lsfml-window-s",
+                "-lsfml-system-s",
+                "-lfreetype",
+                "-lharfbuzz",
+                "-lgraphite2",
+                "-lglib-2.0",
+                "-lintl",
+                "-lpcre2-8",
+                "-liconv",
+                "-lusp10",
+                "-lrpcrt4",
+                "-ldwrite",
+                "-lbrotlidec",
+                "-lbrotlicommon",
+                "-lbz2",
+                "-lpng16",
+                "-lz",
+                "-lwinmm",
+                "-lopengl32",
+                "-lgdi32",
+                "-luser32",
+                "-lws2_32",
+                "-lole32",
+                "-lshlwapi",
+                "-luuid",
+                "-latomic",
+                "-lm",
+                "-lwinpthread",
+                "-Wl,--end-group",
                 "-o",
                 "${workspaceFolder}/jeu_de_la_vie.exe"
             ],
@@ -34,40 +67,6 @@
                 "isDefault": true
             },
             "detail": "Compile tous les fichiers du projet."
-        },
-        {
-            "type": "process",
-            "label": "C/C++: g++.exe générer le fichier actif",
-            "command": "C:/msys64/ucrt64/bin/g++.exe",
-            "args": [
-                "-fdiagnostics-color=always",
-                "-g",
-                "-std=c++17",
-                "-I${workspaceFolder}/include",
-                "${workspaceFolder}/src/main.cpp",
-                "${workspaceFolder}/src/cellule.cpp",
-                "${workspaceFolder}/src/grille.cpp",
-                "${workspaceFolder}/src/afficheur.cpp",
-                "${workspaceFolder}/src/jeu.cpp",
-                "${workspaceFolder}/src/fichier.cpp",
-                "-static",
-                "-o",
-                "${workspaceFolder}/jeu_de_la_vie.exe"
-            ],
-            "options": {
-                "cwd": "${workspaceFolder}",
-                "env": {
-                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
-                }
-            },
-            "problemMatcher": [
-                "$gcc"
-            ],
-            "group": {
-                "kind": "build",
-                "isDefault": false
-            },
-            "detail": "Tâche générée par le débogueur."
         }
     ]
 }
