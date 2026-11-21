@@ -17,7 +17,9 @@ public:
     Grille(int l,int h);
     Grille(int largeur, int hauteur, const vector<vector<bool>>& matrice);
 
-    void afficher();
+    int getLargeur() const;
+    int getHauteur() const;
+    bool estVivante(int x, int y) const;
     void motif();
     void evolution();
 };

@@ -44,7 +44,7 @@ void Jeu :: executer()
         {
         
             grille.evolution();
-            grille.afficher();
+            afficheur.afficher(grille);
             cout<<endl; 
             cout  <<"ITERATION  = "<<iteration<<endl;
             this_thread::sleep_for(chrono::milliseconds(delai));

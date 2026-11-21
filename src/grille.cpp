@@ -34,33 +34,20 @@ Grille :: Grille(int largeur, int hauteur, const vector<vector<bool>>& matrice)
     }
 }
 
-//affichage de la grille
-void Grille :: afficher() 
-    {
-        
-        cout << "\033[H\033[J"<< flush;
-    
-        for(int j=0;j<HAUTEUR;j++)
-        {
-            for(int i=0;i<LARGEUR;i++)
-            {
-                if (cellule[i][j].getCellule() == false) 
-                {
-                   
-                   cout << "\u2591\u2591" ;//affichage d'un carré vide
-                   //cout << "0 " ;
-                }
-                else 
-                {
-                    cout << "\u2588\u2588" ;//affichage d'un carré plein
-                    //cout << "1 " ;
-                }
-                
-            }//for j
-            cout << endl ;
-        }
-        cout << endl ;
-    }
+int Grille::getLargeur() const
+{
+    return LARGEUR;
+}
+
+int Grille::getHauteur() const
+{
+    return HAUTEUR;
+}
+
+bool Grille::estVivante(int x, int y) const
+{
+    return cellule[x][y].getCellule();
+}
 
 //creation du motif
 void Grille :: motif()

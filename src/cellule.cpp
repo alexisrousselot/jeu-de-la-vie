@@ -2,7 +2,7 @@
 
 #include "cellule.h"//appel du plan de la classe definis dans .h
 
-bool Cellule :: getCellule() //implementation du getter
+bool Cellule :: getCellule() const //implementation du getter
 {
     return Vivant;
 }
