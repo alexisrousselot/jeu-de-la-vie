@@ -1,11 +1,10 @@
-#include "afficheur.h"
+#include "afficheur_sfml.h"
 
-#include <iostream>
 #include <string>
 
 using namespace std;
 
-void Afficheur::initialiserFenetre(const Grille& grille)
+void AfficheurSFML::initialiserFenetre(const Grille& grille)
 {
     if (fenetreInitialisee)
     {
@@ -19,29 +18,7 @@ void Afficheur::initialiserFenetre(const Grille& grille)
     fenetreInitialisee = true;
 }
 
-void Afficheur::afficherConsole(const Grille& grille) const
-{
-    cout << "\033[H\033[J" << flush;
-    for (int y = 0; y < grille.getHauteur(); ++y)
-    {
-        for (int x = 0; x < grille.getLargeur(); ++x)
-        {
-            if (grille.estVivante(x, y))
-            {
-                cout << "\u2588\u2588";
-            }
-            else
-            {
-                cout << "\u2591\u2591";
-            }
-        }
-        cout << endl;
-    }
-
-    cout << endl;
-}
-
-void Afficheur::dessinerFenetre(const Grille& grille, const string& titre)
+void AfficheurSFML::dessinerFenetre(const Grille& grille, const string& titre)
 {
     if (!fenetre.isOpen())
     {
@@ -72,15 +49,12 @@ void Afficheur::dessinerFenetre(const Grille& grille, const string& titre)
     fenetre.display();
 }
 
-void Afficheur::editerPattern(Grille& grille)
+void AfficheurSFML::editerPattern(Grille& grille)
 {
     initialiserFenetre(grille);
-    afficherConsole(grille);
-    cout << "Clic gauche: basculer une cellule. Espace: demarrer la simulation." << endl;
 
     while (fenetre.isOpen())
     {
-        bool grilleModifiee = false;
         bool demarrer = false;
 
         while (const std::optional event = fenetre.pollEvent())
@@ -88,8 +62,7 @@ void Afficheur::editerPattern(Grille& grille)
             if (event->is<sf::Event::Closed>())
             {
                 fenetre.close();
-                demarrer = true;
-                break;
+                return;
             }
 
             if (const auto* touche = event->getIf<sf::Event::KeyPressed>())
@@ -103,15 +76,12 @@ void Afficheur::editerPattern(Grille& grille)
 
             if (const auto* clic = event->getIf<sf::Event::MouseButtonPressed>())
             {
-                if (clic->button == sf::Mouse::Button::Left)
+                if (clic->button == sf::Mouse::Button::Left
+                    && clic->position.x >= 0 && clic->position.y >= 0)
                 {
-                    if (clic->position.x >= 0 && clic->position.y >= 0)
-                    {
-                        const int x = clic->position.x / static_cast<int>(tailleCellule);
-                        const int y = clic->position.y / static_cast<int>(tailleCellule);
-                        grille.basculerCellule(x, y);
-                        grilleModifiee = true;
-                    }
+                    const int x = clic->position.x / static_cast<int>(tailleCellule);
+                    const int y = clic->position.y / static_cast<int>(tailleCellule);
+                    grille.basculerCellule(x, y);
                 }
             }
         }
@@ -121,19 +91,12 @@ void Afficheur::editerPattern(Grille& grille)
             return;
         }
 
-        if (grilleModifiee)
-        {
-            afficherConsole(grille);
-            cout << "Clic gauche: basculer une cellule. Espace: demarrer la simulation." << endl;
-        }
-
         dessinerFenetre(grille, "Jeu de la Vie - edition du motif (Espace pour demarrer)");
     }
 }
 
-void Afficheur::afficher(const Grille& grille, int iteration)
+void AfficheurSFML::afficher(const Grille& grille, int iteration)
 {
-    afficherConsole(grille);
     initialiserFenetre(grille);
 
     if (fenetre.isOpen())

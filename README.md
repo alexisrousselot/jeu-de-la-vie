@@ -5,4 +5,4 @@ made by alexi67
 
 On Windows with MSYS2 UCRT64, install the SFML 3 package `mingw-w64-ucrt-x86_64-sfml`, then run the VS Code task **Compiler le projet**.
 
-The game displays the grid in both the console and an SFML window. Closing the SFML window leaves the console simulation running.
+Choose either console or SFML display when starting the game. In SFML mode, click cells to edit the initial pattern and press Space to start.
