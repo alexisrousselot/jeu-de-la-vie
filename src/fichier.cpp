@@ -1,56 +1,73 @@
 #include "fichier.h"
 #include <fstream>
 #include <iostream>
+#include <sstream>
 using namespace std;
 
-// Constructeur : initialise le nom du fichier et met les dimensions à 0
-Fichier::Fichier(const string& nom) : nomFichier(nom), lignes(0), colonnes(0) {}
 
-// Méthode de lecture du fichier selon la structure du tutoriel
-bool Fichier::lire() {
-    // 1. Déclaration du flux et ouverture en lecture
-    // On utilise .c_str() car nomFichier est un string, et ios::in pour le mode lecture
-    ifstream flux(nomFichier.c_str(), ios::in);
+bool Fichier::chargerGrille(const string& nomFichier,
+                            int& largeurOut, int& hauteurOut,
+                            vector<vector<bool>>& donneesOut)
+{
+    int hauteur=0, largeur=0;
+    int i = 0;
+    string ligne; // ligne de donnee lue du fichier
+    
+    ifstream fichier(nomFichier);
+    
+    if (fichier.is_open() == false) // verifie l'ouverture du fichier
+    {
+        cerr << "Erreur: Impossible d'ouvrier le fichier "<<nomFichier<< endl;
+        return false;
+    }//if fichier isopen
 
-    // 2. Vérification que l'ouverture a bien fonctionné
-    if (flux) {
-        
-        // 3. Lecture des deux premiers éléments (les dimensions)
-        // L'opérateur >> passe automatiquement les espaces et retours à la ligne
-        flux >> lignes >> colonnes;
-
-        // Préparation de la matrice selon la taille lue
-        matrice.assign(lignes, vector<int>(colonnes, 0));
-
-        // 4. Lecture des données de la grille, case par case
-        for (int i = 0; i < lignes; ++i) {
-            for (int j = 0; j < colonnes; ++j) {
-                flux >> matrice[i][j];
-            }
-        }
-
-        // 5. Fermeture propre du fichier une fois les opérations terminées
-        flux.close();
-        
-        return true;
-        
-    } else {
-        // Utilisation de cerr (la sortie standard des erreurs) comme indiqué dans le tutoriel
-        cerr << "Impossible d'ouvrir le fichier !" << endl;
+    if (!(fichier >> hauteur >> largeur))
+    {
+        cerr << "Erreur: Dimensions lues invalides" << endl ;
         return false;
     }
-    
+
+    getline(fichier,ligne); // pour passer le reste de la ligne des dimensions
+
+   
+    // Mise a jour des references des largeur et hauteur
+    largeurOut = largeur;
+    hauteurOut = hauteur;
+
+    if (largeurOut <= 0 || hauteurOut <= 0)
+    {
+        cerr << "Erreur: Dimensions de grille invalides." << endl;
+        return false;
+    }
+
+    donneesOut.assign(hauteurOut, vector<bool>(largeurOut,false)); // configure l*h et init a false le vector donneesOut
+
+    while ( getline(fichier,ligne) && (i < hauteurOut)) // tant que getline true et que i est inferieur a hauteur
+    {
+        if (ligne.empty()==true) //si ligne vide
+        {
+            continue;
+        }//if ligne empty
+
+        if (hauteurOut <= 0 || largeurOut <= 0)
+        {
+            cerr << "Erreur: Dimensions de grille invalides." << endl;
+            return false;
+        }
+
+        istringstream flux(ligne); // evite de prendre en compte les espace entre les char 0 1 0 1 => 0101
+        for(int j=0; j<largeurOut; j++)
+        {
+            int valeur = 0;
+            if (!(flux >> valeur))
+            {
+                break;
+            }
+            donneesOut[i][j]=(valeur == 1);
+        }//for parcours ligne fichier
+         i++; // incremente la hauteur (boucle while)
+    }// while
+    fichier.close(); // fermeture du fichier
+    return true;
 }
 
-// --- Implémentation des Getters (inchangés) ---
-int Fichier::getLignes() const {//
-    return lignes;
-}
-
-int Fichier::getColonnes() const { //
-    return colonnes;
-}
-
-vector<vector<int>> Fichier::getMatrice() const {
-    return matrice;
-}

@@ -1,28 +1,20 @@
-#ifndef FICHIER_H
-#define FICHIER_H
+#pragma once
+
 #include <iostream>
 #include <string>
 #include <vector>
 using namespace std;
 
 class Fichier {
-private:
-    string nomFichier;
-    int lignes;
-    int colonnes;
-    vector<vector<int>> matrice;
 
 public:
-    // Constructeur : prend le nom du fichier texte cible en paramètre
-    Fichier(const string& nom);
+    // Methode pour lire le fichier et remplir une matrice de boolean passage de param par reference
+    // static est utile pour appelle de n'importe quel fichier la fonction sans creer un objet Fichier
+    // donc nous n avons pas besoin de constructeur du coup, le seul appel est ds jeu.cpp
+    static bool chargerGrille(const string& nomFichier, 
+                      int& largeurOut, 
+                      int& hauteurOut , 
+                      vector<vector<bool>>& donneesOut);
 
-    // Méthode principale de lecture basée sur ifstream
-    bool lire();
-
-    // Getters pour récupérer les informations une fois le fichier lu
-    int getLignes() const;
-    int getColonnes() const;
-    vector<vector<int>> getMatrice() const;
 };
 
-#endif

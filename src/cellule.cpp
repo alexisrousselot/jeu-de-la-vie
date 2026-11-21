@@ -13,4 +13,4 @@ void Cellule :: setCellule(bool state)//implementation du setter
 }
 
 //constructeur (initialisation de la celule a morte)
-Cellule :: Cellule(){Vivant=false;}
+Cellule :: Cellule(bool etat ) : Vivant(etat){}

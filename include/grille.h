@@ -5,17 +5,17 @@
 using namespace std;
 class Grille
 {
-    private:
+private:
     int LARGEUR ;
     int HAUTEUR ;
     vector<vector<Cellule>> cellule;//
     int calcul_voisin(int x,int y);
     
-    public:
+public:
     //constructeur
     Grille() = default;
     Grille(int l,int h);
-    Grille(int largeur, int hauteur, const vector<vector<int>>& matrice);
+    Grille(int largeur, int hauteur, const vector<vector<bool>>& matrice);
 
     void afficher();
     void motif();

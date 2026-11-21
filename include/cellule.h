@@ -4,10 +4,10 @@
 
 class Cellule //creation de la classe cellule
 {
-    private:
+private:
     bool Vivant;//variable booleenne (true ou false) pour connaitre l'etat de la cellule
 
-    public:
+public:
     //declaration du getter
     bool getCellule();
     
@@ -15,5 +15,5 @@ class Cellule //creation de la classe cellule
     void setCellule(bool state);
     
     //declaration du constructeur
-    Cellule();
+    Cellule(bool etat = false);
 };

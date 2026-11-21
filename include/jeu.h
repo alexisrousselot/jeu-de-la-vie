@@ -1,18 +1,20 @@
 #pragma once 
+#include <string>
+#include <vector>
 #include "grille.h"
+
 using namespace std;
 
 class Jeu
 {
-    private:
+private:
     int delai;
     Grille grille;
     
-    public:
+public:
     Jeu(int d, int l, int h);
 
-    Jeu(int delai, int lignes, int colonnes,
-    const vector<vector<int>>& matrice);
+    Jeu(const string& nomFichier,int d=150);
 
     void executer();
 };

@@ -1,24 +1,34 @@
 #include "grille.h"
 #include "cellule.h"
+
 #include <iostream>
 #include <vector>
 
 using namespace std;
 
 //constructeur
- Grille :: Grille(int l, int h)
+ Grille :: Grille(int l, int h) 
  {
     LARGEUR = l;
     HAUTEUR = h;
     cellule = vector<vector<Cellule>>(l, vector<Cellule>(h));
  }
 
-Grille::Grille(int largeur, int hauteur, const vector<vector<int>>& matrice)
+Grille :: Grille(int largeur, int hauteur, const vector<vector<bool>>& matrice)
     : LARGEUR(largeur), HAUTEUR(hauteur),
       cellule(largeur, vector<Cellule>(hauteur))
 {
-    for (int y = 0; y < hauteur; ++y) {
-        for (int x = 0; x < largeur; ++x) {
+    if (matrice.size() != static_cast<size_t>(HAUTEUR)) {
+        cerr << "Erreur: le nombre de lignes de la matrice ne correspond pas a la hauteur." << endl;
+        return;
+    }
+
+    for (int y = 0; y < HAUTEUR; ++y) {
+        if (matrice[y].size() != static_cast<size_t>(LARGEUR)) {
+            cerr << "Erreur: le nombre de colonnes de la matrice ne correspond pas a la largeur." << endl;
+            return;
+        }
+        for (int x = 0; x < LARGEUR; ++x) {
             cellule[x][y].setCellule(matrice[y][x] == 1);
         }
     }
@@ -27,7 +37,9 @@ Grille::Grille(int largeur, int hauteur, const vector<vector<int>>& matrice)
 //affichage de la grille
 void Grille :: afficher() 
     {
+        
         cout << "\033[H\033[J"<< flush;
+    
         for(int j=0;j<HAUTEUR;j++)
         {
             for(int i=0;i<LARGEUR;i++)
@@ -35,7 +47,7 @@ void Grille :: afficher()
                 if (cellule[i][j].getCellule() == false) 
                 {
                    
-                    cout << "\u2591\u2591" ;//affichage d'un carré vide
+                   cout << "\u2591\u2591" ;//affichage d'un carré vide
                    //cout << "0 " ;
                 }
                 else 
