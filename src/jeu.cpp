@@ -39,6 +39,8 @@ Jeu::Jeu(const string& nomFichier, int d)
 
 void Jeu :: executer()
     {
+    afficheur.editerPattern(grille);
+
     int iteration=0;   
     while(1)
         {

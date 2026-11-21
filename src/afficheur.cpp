@@ -5,10 +5,23 @@
 
 using namespace std;
 
-void Afficheur::afficher(const Grille& grille, int iteration)
+void Afficheur::initialiserFenetre(const Grille& grille)
+{
+    if (fenetreInitialisee)
+    {
+        return;
+    }
+
+    const auto largeur = static_cast<unsigned int>(grille.getLargeur()) * tailleCellule;
+    const auto hauteur = static_cast<unsigned int>(grille.getHauteur()) * tailleCellule;
+    fenetre.create(sf::VideoMode({largeur, hauteur}), "Jeu de la Vie");
+    fenetre.setFramerateLimit(60);
+    fenetreInitialisee = true;
+}
+
+void Afficheur::afficherConsole(const Grille& grille) const
 {
     cout << "\033[H\033[J" << flush;
-
     for (int y = 0; y < grille.getHauteur(); ++y)
     {
         for (int x = 0; x < grille.getLargeur(); ++x)
@@ -26,29 +39,10 @@ void Afficheur::afficher(const Grille& grille, int iteration)
     }
 
     cout << endl;
+}
 
-    if (!fenetreInitialisee)
-    {
-        const auto largeur = static_cast<unsigned int>(grille.getLargeur()) * tailleCellule;
-        const auto hauteur = static_cast<unsigned int>(grille.getHauteur()) * tailleCellule;
-        fenetre.create(sf::VideoMode({largeur, hauteur}), "Jeu de la Vie");
-        fenetre.setFramerateLimit(60);
-        fenetreInitialisee = true;
-    }
-
-    if (!fenetre.isOpen())
-    {
-        return;
-    }
-
-    while (const std::optional event = fenetre.pollEvent())
-    {
-        if (event->is<sf::Event::Closed>())
-        {
-            fenetre.close();
-        }
-    }
-
+void Afficheur::dessinerFenetre(const Grille& grille, const string& titre)
+{
     if (!fenetre.isOpen())
     {
         return;
@@ -56,7 +50,6 @@ void Afficheur::afficher(const Grille& grille, int iteration)
 
     fenetre.clear(sf::Color(30, 30, 30));
 
-    const string iterationTexte = to_string(iteration);
     sf::RectangleShape cellule(sf::Vector2f(
         static_cast<float>(tailleCellule - 1),
         static_cast<float>(tailleCellule - 1)));
@@ -75,6 +68,84 @@ void Afficheur::afficher(const Grille& grille, int iteration)
         }
     }
 
-    fenetre.setTitle("Jeu de la Vie - iteration " + iterationTexte);
+    fenetre.setTitle(titre);
     fenetre.display();
+}
+
+void Afficheur::editerPattern(Grille& grille)
+{
+    initialiserFenetre(grille);
+    afficherConsole(grille);
+    cout << "Clic gauche: basculer une cellule. Espace: demarrer la simulation." << endl;
+
+    while (fenetre.isOpen())
+    {
+        bool grilleModifiee = false;
+        bool demarrer = false;
+
+        while (const std::optional event = fenetre.pollEvent())
+        {
+            if (event->is<sf::Event::Closed>())
+            {
+                fenetre.close();
+                demarrer = true;
+                break;
+            }
+
+            if (const auto* touche = event->getIf<sf::Event::KeyPressed>())
+            {
+                if (touche->code == sf::Keyboard::Key::Space)
+                {
+                    demarrer = true;
+                    break;
+                }
+            }
+
+            if (const auto* clic = event->getIf<sf::Event::MouseButtonPressed>())
+            {
+                if (clic->button == sf::Mouse::Button::Left)
+                {
+                    if (clic->position.x >= 0 && clic->position.y >= 0)
+                    {
+                        const int x = clic->position.x / static_cast<int>(tailleCellule);
+                        const int y = clic->position.y / static_cast<int>(tailleCellule);
+                        grille.basculerCellule(x, y);
+                        grilleModifiee = true;
+                    }
+                }
+            }
+        }
+
+        if (demarrer)
+        {
+            return;
+        }
+
+        if (grilleModifiee)
+        {
+            afficherConsole(grille);
+            cout << "Clic gauche: basculer une cellule. Espace: demarrer la simulation." << endl;
+        }
+
+        dessinerFenetre(grille, "Jeu de la Vie - edition du motif (Espace pour demarrer)");
+    }
+}
+
+void Afficheur::afficher(const Grille& grille, int iteration)
+{
+    afficherConsole(grille);
+    initialiserFenetre(grille);
+
+    if (fenetre.isOpen())
+    {
+        while (const std::optional event = fenetre.pollEvent())
+        {
+            if (event->is<sf::Event::Closed>())
+            {
+                fenetre.close();
+            }
+        }
+    }
+
+    dessinerFenetre(grille, "Jeu de la Vie - iteration " + to_string(iteration));
 }

@@ -20,6 +20,7 @@ public:
     int getLargeur() const;
     int getHauteur() const;
     bool estVivante(int x, int y) const;
+    void basculerCellule(int x, int y);
     void motif();
     void evolution();
 };

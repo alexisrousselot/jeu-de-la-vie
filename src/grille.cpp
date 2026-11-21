@@ -49,6 +49,16 @@ bool Grille::estVivante(int x, int y) const
     return cellule[x][y].getCellule();
 }
 
+void Grille::basculerCellule(int x, int y)
+{
+    if (x < 0 || x >= LARGEUR || y < 0 || y >= HAUTEUR)
+    {
+        return;
+    }
+
+    cellule[x][y].setCellule(!cellule[x][y].getCellule());
+}
+
 //creation du motif
 void Grille :: motif()
     {
