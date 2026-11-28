@@ -1,5 +1,4 @@
-#ifndef FICHIER_H
-#define FICHIER_H
+#pragma once
 #include <iostream>
 #include <string>
 #include <vector>
@@ -24,5 +23,3 @@ public:
     int getColonnes() const;
     vector<vector<int>> getMatrice() const;
 };
-
-#endif

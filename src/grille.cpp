@@ -28,9 +28,9 @@ Grille::Grille(int largeur, int hauteur, const vector<vector<int>>& matrice)
 void Grille :: afficher() 
     {
         cout << "\033[H\033[J"<< flush;
-        for(int j=0;j<HAUTEUR;j++)
+        for(int j=0; j<HAUTEUR; j++)
         {
-            for(int i=0;i<LARGEUR;i++)
+            for(int i=0; i<LARGEUR; i++)
             {
                 if (cellule[i][j].getCellule() == false) 
                 {
@@ -114,3 +114,21 @@ void Grille :: evolution()
         
         cellule = grille_temp;
     }
+
+vector<vector<int>> Grille::getMatrice()
+{
+    vector<vector<int>> matrice(HAUTEUR, vector<int>(LARGEUR, 0));
+
+    for (int y = 0; y < HAUTEUR; ++y)
+    {
+        for (int x = 0; x < LARGEUR; ++x)
+        {
+            if (cellule[x][y].getCellule() == true)
+            {
+                matrice[y][x] = 1;
+            }
+        }
+    }
+
+    return matrice;
+}

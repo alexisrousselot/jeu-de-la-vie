@@ -9,6 +9,7 @@ class Grille
     int LARGEUR ;
     int HAUTEUR ;
     vector<vector<Cellule>> cellule;//
+    
     int calcul_voisin(int x,int y);
     
     public:
@@ -20,4 +21,6 @@ class Grille
     void afficher();
     void motif();
     void evolution();
+    vector<vector<int>> getMatrice();
+
 };

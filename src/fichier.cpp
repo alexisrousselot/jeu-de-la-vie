@@ -15,9 +15,9 @@ bool Fichier::lire() {
     // 2. Vérification que l'ouverture a bien fonctionné
     if (flux) {
         
-        // 3. Lecture des deux premiers éléments (les dimensions)
+        
         // L'opérateur >> passe automatiquement les espaces et retours à la ligne
-        flux >> lignes >> colonnes;
+        flux >> lignes >> colonnes; // Lecture des dimensions de la grille depuis le fichier
 
         // Préparation de la matrice selon la taille lue
         matrice.assign(lignes, vector<int>(colonnes, 0));
@@ -31,15 +31,15 @@ bool Fichier::lire() {
 
         // 5. Fermeture propre du fichier une fois les opérations terminées
         flux.close();
-        
-        return true;
+       
+        return true; 
         
     } else {
         // Utilisation de cerr (la sortie standard des erreurs) comme indiqué dans le tutoriel
         cerr << "Impossible d'ouvrir le fichier !" << endl;
         return false;
     }
-    
+
 }
 
 // --- Implémentation des Getters (inchangés) ---
