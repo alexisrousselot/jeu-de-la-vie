@@ -11,9 +11,9 @@ using namespace std;
     LARGEUR = l;
     HAUTEUR = h;
     cellule = vector<vector<Cellule>>(l, vector<Cellule>(h));
- }
+ } 
 
-Grille::Grille(int largeur, int hauteur, const vector<vector<int>>& matrice)
+Grille :: Grille(int largeur, int hauteur, const vector<vector<int>>& matrice)
     : LARGEUR(largeur), HAUTEUR(hauteur),
       cellule(largeur, vector<Cellule>(hauteur))
 {
@@ -24,44 +24,16 @@ Grille::Grille(int largeur, int hauteur, const vector<vector<int>>& matrice)
     }
 }
 
-//affichage de la grille
-void Grille :: afficher() 
-    {
-        cout << "\033[H\033[J"<< flush;
-        for(int j=0; j<HAUTEUR; j++)
-        {
-            for(int i=0; i<LARGEUR; i++)
-            {
-                if (cellule[i][j].getCellule() == false) 
-                {
-                   
-                    cout << "\u2591\u2591" ;//affichage d'un carré vide
-                   //cout << "0 " ;
-                }
-                else 
-                {
-                    cout << "\u2588\u2588" ;//affichage d'un carré plein
-                    //cout << "1 " ;
-                }
-                
-            }//for j
-            cout << endl ;
-        }
-        cout << endl ;
-    }
+//getter et setter
+int Grille :: getLargeur() const {return LARGEUR;}
+int Grille :: getHauteur() const {return HAUTEUR;}
+bool Grille :: estVivante(int x,int y) const {return cellule[x][y].getCellule();}
 
-//creation du motif
-void Grille :: motif()
-    {
-        cellule[3][2].setCellule(true);
-        cellule[4][2].setCellule(true);
-        cellule[2][2].setCellule(true); 
-    }
 
 //calcul du nombre de voisins
-int Grille :: calcul_voisin(int x,int y)// 
+int Grille :: calcul_voisin(int x,int y)
     {
-        
+
         int nb_voisin=0;
        
         for(int j=-1;j<=1;j++)
@@ -73,9 +45,9 @@ int Grille :: calcul_voisin(int x,int y)//
                 
                 int Y=(y+j+HAUTEUR)%HAUTEUR;
             
-                //on ne compte pas la cellule elle meme
+                //on ne compte pas la cellule elle meme (0.0)
                 if(i==0 && j==0) {continue;}
-                if(cellule[X][Y].getCellule() ==true)//
+                if(cellule[X][Y].getCellule() ==true)
                 {
                     nb_voisin ++ ;           
                 }
@@ -83,7 +55,7 @@ int Grille :: calcul_voisin(int x,int y)//
             }//for i
         }//for j
 
-    return nb_voisin;
+        return nb_voisin;
     }   
 
 //calcul du motif suivant (evolution)
@@ -131,4 +103,13 @@ vector<vector<int>> Grille::getMatrice()
     }
 
     return matrice;
+}
+
+void Grille :: inverserCellule(int x, int y) //inverse le case 
+{
+    if ( x<0 || x>LARGEUR || y<0 || y>HAUTEUR ) //verifie si le curseur n'est pas en dehos de la fenetre
+    {
+        return;
+    }
+  cellule[x][y].setCellule(!cellule[x][y].getCellule()); // inverse l'etat 0->1 / 1>0  
 }

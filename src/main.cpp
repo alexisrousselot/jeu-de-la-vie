@@ -3,10 +3,15 @@
 #include <thread>
 #include <chrono>
 #include <vector>
+#include<utility>
+#include <memory>
 #include "cellule.h"
 #include "grille.h"
 #include "fichier.h"
 #include "jeu.h"
+#include "consolle.h"
+#include "GUI.h"
+
 
 using namespace std;
 
@@ -21,6 +26,19 @@ int  main()
     int mode;
     cin >> mode;
     
+    unique_ptr<Afficheur> afficheur;
+
+    if (mode == 1) //mode console
+    {
+        afficheur = make_unique<Consolle>();
+
+    }
+    else //mode graphique
+    {
+        afficheur = make_unique<GUI>();
+    }
+
+
     cout << "Jeu de la Vie" << endl;  
     cout << "-------------------" << endl;
     
@@ -49,8 +67,9 @@ int  main()
     int colonnes = f.getColonnes();
     vector<vector<int>> matrice = f.getMatrice();
 
-    Jeu game(delai, nb_iterations, lignes, colonnes, matrice);
+    Jeu game(delai, nb_iterations, lignes, colonnes, matrice,move(afficheur));
     // definition du delai, du nombre d'itérations, et de la taille
+
     game.executer();
 
 return 0;

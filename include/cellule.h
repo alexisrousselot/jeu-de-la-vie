@@ -9,7 +9,7 @@ class Cellule //creation de la classe cellule
 
     public:
     //declaration du getter
-    bool getCellule();
+    bool getCellule() const;
     
     //declaration du setter
     void setCellule(bool state);

@@ -8,7 +8,7 @@ class Grille
     private:
     int LARGEUR ;
     int HAUTEUR ;
-    vector<vector<Cellule>> cellule;//
+    vector<vector<Cellule>> cellule;
     
     int calcul_voisin(int x,int y);
     
@@ -18,9 +18,13 @@ class Grille
     Grille(int l,int h);
     Grille(int largeur, int hauteur, const vector<vector<int>>& matrice);
 
-    void afficher();
     void motif();
     void evolution();
     vector<vector<int>> getMatrice();
+    void inverserCellule(int x, int y);
+
+    int getLargeur() const;
+    int getHauteur() const;
+    bool estVivante(int x, int y) const;
 
 };
