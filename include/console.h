@@ -2,7 +2,7 @@
 #include "grille.h"
 #include "afficheur.h"
 
-class Consolle : public Afficheur
+class Console : public Afficheur
 {
     public:
     void afficher(const Grille& grille, int iteration) override;

@@ -79,6 +79,7 @@ void Grille :: evolution()
                     if (nb_voisin == 3) {grille_temp[i][j].setCellule(true);} //deviens vivante
                     else {grille_temp[i][j].setCellule(false);} //reste morte 
                 }
+                
 
             }//for j
 

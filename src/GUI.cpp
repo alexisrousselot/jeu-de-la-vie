@@ -6,7 +6,7 @@
 #include <optional>
 #include "grille.h"
 
-const int tailleCellule = 20;
+
 void GUI :: initialiserFenetre(const Grille& grille)
 {
    if(!fenetreCree)
