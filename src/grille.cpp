@@ -5,7 +5,8 @@
 
 using namespace std;
 
-//constructeur
+// _____________________| CONSTRUCTEURS |_____________________
+
  Grille :: Grille(int l, int h)
  {
     LARGEUR = l;
@@ -24,13 +25,14 @@ Grille :: Grille(int largeur, int hauteur, const vector<vector<int>>& matrice)
     }
 }
 
-//getter et setter
+// _____________________| GETTERS |_____________________
+
 int Grille :: getLargeur() const {return LARGEUR;}
 int Grille :: getHauteur() const {return HAUTEUR;}
 bool Grille :: estVivante(int x,int y) const {return cellule[x][y].getCellule();}
 
+// _____________________| CALCUL DES VOISINS |_____________________
 
-//calcul du nombre de voisins
 int Grille :: calcul_voisin(int x,int y)
     {
 
@@ -58,7 +60,8 @@ int Grille :: calcul_voisin(int x,int y)
         return nb_voisin;
     }   
 
-//calcul du motif suivant (evolution)
+// _____________________| EVOLUTION DE LA GRILLE |_____________________
+
 void Grille :: evolution()
     {
         vector<vector<Cellule>> grille_temp = cellule;
@@ -87,6 +90,8 @@ void Grille :: evolution()
         
         cellule = grille_temp;
     }
+
+// _____________________| EXPORT & EDITION |_____________________
 
 vector<vector<int>> Grille::getMatrice()
 {

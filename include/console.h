@@ -2,6 +2,8 @@
 #include "grille.h"
 #include "afficheur.h"
 
+// _____________________| CLASSE CONSOLE |_____________________
+
 class Console : public Afficheur
 {
     public:

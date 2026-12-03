@@ -8,9 +8,13 @@
 
 using namespace std;
 
+// _____________________| CONSTRUCTEUR |_____________________
+
 Jeu::Jeu(int delai, int nb_iterations, int lignes, int colonnes, const vector<vector<int>>& matrice,unique_ptr<Afficheur>afficheur)
     : delai(delai), nb_iteration(nb_iterations), grille(colonnes, lignes, matrice),ptrAfficheur(move(afficheur))
 {}
+
+// _____________________| BOUCLE PRINCIPALE DU JEU |_____________________
 
 void Jeu :: executer() //evolution de la grille et affichage de l'etat de la grille a chaque iteration
 

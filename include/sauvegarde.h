@@ -3,6 +3,8 @@
 #include<vector>
 using namespace std;
 
+// _____________________| CLASSE SAUVEGARDE |_____________________
+
 class Sauvegarde
 {
     private:

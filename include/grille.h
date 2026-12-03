@@ -3,6 +3,9 @@
 #include "cellule.h"
 
 using namespace std;
+
+// _____________________| CLASSE GRILLE |_____________________
+
 class Grille
 {
     private:

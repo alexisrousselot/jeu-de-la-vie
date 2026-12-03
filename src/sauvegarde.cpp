@@ -5,6 +5,8 @@
 
 using namespace std;
 
+// _____________________| CONSTRUCTEURS |_____________________
+
 Sauvegarde::Sauvegarde():nom_dossier("sauvegarde")
 {
     filesystem::create_directories(nom_dossier);
@@ -14,6 +16,9 @@ Sauvegarde::Sauvegarde(const string& dossier) : nom_dossier(dossier)
 {
     filesystem::create_directories(nom_dossier);
 }
+
+// _____________________| SAUVEGARDE D'UNE ITERATION |_____________________
+
 bool Sauvegarde::sauvegarder(int iteration, const vector<vector<int>>& matrice)
 {
     // A. Créer le chemin du fichier (ex: "output/iteration_0.txt")

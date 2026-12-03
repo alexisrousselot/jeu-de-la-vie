@@ -1,6 +1,8 @@
 #pragma once
 #include "grille.h"
 
+// _____________________| INTERFACE AFFICHEUR |_____________________
+
 class Afficheur
 {
     public:

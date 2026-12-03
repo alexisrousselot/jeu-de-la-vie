@@ -1,6 +1,8 @@
 #pragma once
 #include <vector>
 
+// _____________________| TESTS UNITAIRES |_____________________
+
 // Joue nbIterations a partir de la grille de depart et compare avec la grille attendue.
 // Les grilles sont des matrices de 0 et de 1 : matrice[ligne][colonne].
 // Retourne true si la grille obtenue est celle attendue.

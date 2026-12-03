@@ -1,6 +1,6 @@
-#pragma once
-#include <vector>
+#pragma once // eviter les inclusion multiples
 
+// _____________________| CLASSE CELLULE |_____________________
 
 class Cellule //creation de la classe cellule
 {

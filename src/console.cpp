@@ -1,7 +1,8 @@
-
 #include <iostream>
 #include "console.h"
 using namespace std;
+
+// _____________________| AFFICHAGE CONSOLE |_____________________
 
 void Console :: afficher(const Grille& grille, int delai)
     {
@@ -27,4 +28,7 @@ void Console :: afficher(const Grille& grille, int delai)
         }
         cout << endl ;
     }
- void Console :: editer(Grille& grille) {}
+
+// _____________________| EDITION (VIDE EN CONSOLE) |_____________________
+
+void Console :: editer(Grille& grille) {}

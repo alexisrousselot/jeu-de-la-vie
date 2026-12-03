@@ -6,6 +6,8 @@
 #include "afficheur.h"
 using namespace std;
 
+// _____________________| CLASSE JEU |_____________________
+
 class Jeu
 {
     private:

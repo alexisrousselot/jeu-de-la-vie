@@ -4,6 +4,7 @@
 #include "grille.h"
 #include "afficheur.h"
 
+// _____________________| CLASSE GUI |_____________________
 
 class GUI : public Afficheur
 {

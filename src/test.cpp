@@ -5,6 +5,8 @@
 
 using namespace std;
 
+// _____________________| MOTEUR DE TEST D'UNE GRILLE |_____________________
+
 bool testerGrille(const vector<vector<int>>& depart, int nbIterations,
                   const vector<vector<int>>& attendue)
 {
@@ -25,13 +27,16 @@ bool testerGrille(const vector<vector<int>>& depart, int nbIterations,
     return grille.getMatrice() == attendue;    // on compare avec la grille attendue
 }
 
-// Affiche le resultat d'un test et le retourne
+// _____________________| AFFICHAGE DU RESULTAT |_____________________
+
 static bool verifier(const string& nom, bool resultat)
 {
     if (resultat) { cout << "[OK]    " << nom << endl; }
     else          { cout << "[ECHEC] " << nom << endl; }
     return resultat;
 }
+
+// _____________________| SUITE DE TESTS UNITAIRES |_____________________
 
 bool lancerTests()
 {

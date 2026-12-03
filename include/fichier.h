@@ -4,6 +4,8 @@
 #include <vector>
 using namespace std;
 
+// _____________________| CLASSE FICHIER |_____________________
+
 class Fichier {
 private:
     string nomFichier;

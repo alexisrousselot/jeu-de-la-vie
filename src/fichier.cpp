@@ -3,10 +3,12 @@
 #include <iostream>
 using namespace std;
 
-// Constructeur : initialise le nom du fichier et met les dimensions à 0
+// _____________________| CONSTRUCTEUR |_____________________
+
 Fichier::Fichier(const string& nom) : nomFichier(nom), lignes(0), colonnes(0) {}
 
-// Méthode de lecture du fichier selon la structure du tutoriel
+// _____________________| LECTURE DU FICHIER |_____________________
+
 bool Fichier::lire() {
     // 1. Déclaration du flux et ouverture en lecture
     // On utilise .c_str() car nomFichier est un string, et ios::in pour le mode lecture
@@ -38,19 +40,21 @@ bool Fichier::lire() {
         // Utilisation de cerr (la sortie standard des erreurs) comme indiqué dans le tutoriel
         cerr << "Impossible d'ouvrir le fichier !" << endl;
         return false;
-    }
-
+    } 
 }
 
-// --- Implémentation des Getters (inchangés) ---
-int Fichier::getLignes() const {//
+// _____________________| GETTERS |_____________________
+int Fichier::getLignes() const 
+{
     return lignes;
 }
 
-int Fichier::getColonnes() const { //
+int Fichier::getColonnes() const 
+{
     return colonnes;
 }
 
-vector<vector<int>> Fichier::getMatrice() const {
+vector<vector<int>> Fichier::getMatrice() const 
+{
     return matrice;
 }
