@@ -6,6 +6,8 @@
 
 using namespace std;
 
+// _____________________| CONSTRUCTEURS |_____________________
+
 Sauvegarde::Sauvegarde():nom_dossier("sauvegarde")
 {
     filesystem::create_directories(nom_dossier);
@@ -26,6 +28,8 @@ Sauvegarde::Sauvegarde(const string& nomFichierEntree)
     nom_dossier = nomBase + "_out/" + horodatage;
     filesystem::create_directories(nom_dossier);
 }
+
+// _____________________| SAUVEGARDE D'UNE ITERATION |_____________________
 
 bool Sauvegarde::sauvegarder(int iteration, const vector<vector<int>>& matrice)
 {

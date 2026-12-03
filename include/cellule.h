@@ -1,6 +1,8 @@
-#pragma once
+#pragma once // eviter les inclusion multiples
 #include <memory>
 #include "etat.h"
+
+// _____________________| CLASSE CELLULE |_____________________
 
 // Une cellule possede un etat (vivant ou mort) manipule par polymorphisme.
 class Cellule

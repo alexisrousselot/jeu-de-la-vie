@@ -1,9 +1,10 @@
-
 #include <iostream>
-#include "consolle.h"
+#include "console.h"
 using namespace std;
 
-void Consolle :: afficher(const Grille& grille, int delai)
+// _____________________| AFFICHAGE CONSOLE |_____________________
+
+void Console :: afficher(const Grille& grille, int delai)
     {
         cout << "\033[H\033[J"<< flush;
         for(int y=0; y<grille.getHauteur(); y++)
@@ -27,4 +28,7 @@ void Consolle :: afficher(const Grille& grille, int delai)
         }
         cout << endl ;
     }
- void Consolle :: editer(Grille& grille) {}
+
+// _____________________| EDITION (VIDE EN CONSOLE) |_____________________
+
+void Console :: editer(Grille& grille) {}

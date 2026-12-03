@@ -4,6 +4,7 @@
 #include "grille.h"
 #include "afficheur.h"
 
+// _____________________| CLASSE GUI |_____________________
 
 class GUI : public Afficheur
 {
@@ -12,6 +13,7 @@ class GUI : public Afficheur
     int hauteur;
     bool fenetreCree = false;
     sf::RenderWindow window;
+    const int tailleCellule = 20;
 
     public:
     GUI() = default; //constructeur

@@ -6,7 +6,8 @@
 #include <optional>
 #include "grille.h"
 
-const int tailleCellule = 20;
+// _____________________| INITIALISATION DE LA FENETRE |_____________________
+
 void GUI :: initialiserFenetre(const Grille& grille)
 {
    if(!fenetreCree)
@@ -18,6 +19,9 @@ void GUI :: initialiserFenetre(const Grille& grille)
         fenetreCree = true;  
         }
 }
+
+// _____________________| RENDU GRAPHIQUE |_____________________
+
 void GUI :: dessinerFenetre(const Grille& grille,const string& titre)
 {
     window.clear();
@@ -45,6 +49,7 @@ void GUI :: dessinerFenetre(const Grille& grille,const string& titre)
     window.display();
 }
 
+// _____________________| MODE EDITION (CLIC SOURIS) |_____________________
 
 void GUI :: editer(Grille& grille) //gere les interactions utilisateur 
 {
@@ -94,9 +99,11 @@ void GUI :: editer(Grille& grille) //gere les interactions utilisateur
         }
     
 }
+
+// _____________________| AFFICHAGE PAR ITERATION |_____________________
+
 void GUI :: afficher(const Grille& grille, int iterations) // creation de la fenetre et affichage de la grille
 {
-        int x, y;
         initialiserFenetre(grille);
 
         if (!window.isOpen()) //verifie si la fenetre est ouverte

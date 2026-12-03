@@ -1,26 +1,38 @@
 #include <iostream>
 #include <vector>
-#include "tests.h"
+#include "test.h"
 #include "grille.h"
 
 using namespace std;
 
-// Affiche une grille (matrice de 0 et de 1) avec un titre
-static void afficherMatrice(const string& titre, const vector<vector<int>>& matrice)
+// _____________________| AFFICHAGE D'UNE GRILLE DE TEST |_____________________
+
+// Affiche une matrice de 0 et 1 dans le terminal (comme en mode console, mais sans effacer l'ecran)
+static void afficherMatrice(const vector<vector<int>>& matrice)
 {
-    cout << titre << endl;
-    for (size_t i = 0; i < matrice.size(); i++)
+    int lignes = matrice.size();
+    for (int y = 0; y < lignes; y++)
     {
-        for (size_t j = 0; j < matrice[i].size(); j++)
+        int colonnes = matrice[y].size();
+        for (int x = 0; x < colonnes; x++)
         {
-            cout << matrice[i][j] << " ";
+            if (matrice[y][x] == 1)
+            {
+                cout << "\u2588\u2588"; // cellule vivante (carre plein)
+            }
+            else
+            {
+                cout << "\u2591\u2591"; // cellule morte (carre vide)
+            }
         }
-        cout << endl;
+        cout << endl; // retour a la ligne a la fin de chaque rangee
     }
 }
 
+// _____________________| MOTEUR DE TEST D'UNE GRILLE |_____________________
+
 bool testerGrille(const vector<vector<int>>& depart, int nbIterations,
-                  const vector<vector<int>>& attendue)
+                  const vector<vector<int>>& attendue, bool torique)
 {
     if (depart.empty() || depart[0].empty())
     {
@@ -30,29 +42,37 @@ bool testerGrille(const vector<vector<int>>& depart, int nbIterations,
     int largeur = depart[0].size();   // nombre de colonnes
 
     Grille grille(largeur, hauteur, depart);   // on cree la grille de depart
-
-    afficherMatrice("Grille d'entree :", depart);   // affichage de la grille d'entree
+    grille.setTorique(torique);                // grille classique ou torique
 
     for (int i = 0; i < nbIterations; i++)
     {
         grille.evolution();                    // on joue nbIterations iterations
     }
 
+    // On recupere la matrice obtenue apres les evolutions
     vector<vector<int>> obtenue = grille.getMatrice();
 
-    cout << "Grille de sortie apres " << nbIterations << " iteration(s) :" << endl;
-    afficherMatrice("", obtenue);                   // affichage de la grille de sortie
+    // Affichage visuel de la grille avant et apres le test
+    cout << endl << "Grille de depart :" << endl;
+    afficherMatrice(depart);
 
-    return obtenue == attendue;                // on compare avec la grille attendue
+    cout << "Grille obtenue (apres " << nbIterations << " iteration(s)) :" << endl;
+    afficherMatrice(obtenue);
+
+    return obtenue == attendue;    // on compare avec la grille attendue
 }
 
-// Affiche le resultat d'un test et le retourne
+// _____________________| AFFICHAGE DU RESULTAT |_____________________
+
 static bool verifier(const string& nom, bool resultat)
 {
     if (resultat) { cout << "[OK]    " << nom << endl; }
     else          { cout << "[ECHEC] " << nom << endl; }
+    cout << "-------------------------------------" << endl;
     return resultat;
 }
+
+// _____________________| SUITE DE TESTS UNITAIRES |_____________________
 
 bool lancerTests()
 {
@@ -111,6 +131,20 @@ bool lancerTests()
         {0,0,0,0,0,0,0,0},
         {0,0,0,0,0,0,0,0} };
 
+    // Un clignotant colle au bord haut : sur une grille classique, rien ne depasse en haut
+    vector<vector<int>> bord = {
+        {0,1,1,1,0},
+        {0,0,0,0,0},
+        {0,0,0,0,0} };
+    vector<vector<int>> bordClassique = {
+        {0,0,1,0,0},
+        {0,0,1,0,0},
+        {0,0,0,0,0} };
+    // Meme depart sur une grille torique : la ligne du bas est voisine de celle du haut
+    vector<vector<int>> bordTorique = {
+        {0,0,1,0,0},
+        {0,0,1,0,0},
+        {0,0,1,0,0} };
 
     bool toutEstBon = true;
     if (!verifier("clignotant, 1 iteration", testerGrille(clignotant, 1, clignotant1))) toutEstBon = false;
@@ -118,6 +152,9 @@ bool lancerTests()
     if (!verifier("clignotant, grille rectangulaire", testerGrille(rectangle, 1, rectangle1))) toutEstBon = false;
     if (!verifier("bloc, 10 iterations", testerGrille(bloc, 10, bloc))) toutEstBon = false;
     if (!verifier("planeur, 4 iterations", testerGrille(planeur, 4, planeur4))) toutEstBon = false;
+
+    if (!verifier("bord, grille classique", testerGrille(bord, 1, bordClassique, false))) toutEstBon = false;
+    if (!verifier("bord, grille torique", testerGrille(bord, 1, bordTorique, true))) toutEstBon = false;
 
     return toutEstBon;
 }

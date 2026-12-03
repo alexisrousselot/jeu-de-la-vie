@@ -1,7 +1,10 @@
 #pragma once
 #include <memory>
 
+// _____________________| HIERARCHIE ETAT |_____________________
+
 // Classe de base abstraite : un etat possible pour une cellule.
+// Les classes filles (EtatVivant, EtatMort) redefinissent les methodes virtuelles.
 class Etat
 {
     public:

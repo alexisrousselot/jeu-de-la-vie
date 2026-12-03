@@ -5,7 +5,8 @@
 
 using namespace std;
 
-//constructeur
+// _____________________| CONSTRUCTEURS |_____________________
+
  Grille :: Grille(int l, int h)
  {
     LARGEUR = l;
@@ -24,13 +25,17 @@ Grille :: Grille(int largeur, int hauteur, const vector<vector<int>>& matrice)
     }
 }
 
-//getter et setter
+// _____________________| GETTERS & SETTERS |_____________________
+
 int Grille :: getLargeur() const {return LARGEUR;}
 int Grille :: getHauteur() const {return HAUTEUR;}
 bool Grille :: estVivante(int x,int y) const {return cellule[x][y].getCellule();}
 
+void Grille :: setTorique(bool actif) {torique = actif;}
+void Grille :: setRegle(shared_ptr<const Regle> nouvelleRegle) {regle = nouvelleRegle;}
 
-//calcul du nombre de voisins
+// _____________________| CALCUL DES VOISINS |_____________________
+
 int Grille :: calcul_voisin(int x,int y)
     {
 
@@ -41,12 +46,22 @@ int Grille :: calcul_voisin(int x,int y)
            
             for(int i=-1;i<=1;i++)
             {
-                int X=(x+i+LARGEUR)%LARGEUR;//on utilise le modulo pour que la grille soit torique
-                
-                int Y=(y+j+HAUTEUR)%HAUTEUR;
-            
                 //on ne compte pas la cellule elle meme (0.0)
                 if(i==0 && j==0) {continue;}
+
+                int X = x+i;
+                int Y = y+j;
+
+                if (torique)
+                {
+                    X=(X+LARGEUR)%LARGEUR;//on utilise le modulo pour que la grille soit torique
+                    Y=(Y+HAUTEUR)%HAUTEUR;
+                }
+                else if (X<0 || X>=LARGEUR || Y<0 || Y>=HAUTEUR)
+                {
+                    continue;//grille classique : pas de voisin en dehors de la grille
+                }
+
                 if(cellule[X][Y].getCellule() ==true)
                 {
                     nb_voisin ++ ;           
@@ -58,7 +73,8 @@ int Grille :: calcul_voisin(int x,int y)
         return nb_voisin;
     }   
 
-//calcul du motif suivant (evolution)
+// _____________________| EVOLUTION DE LA GRILLE |_____________________
+
 void Grille :: evolution()
     {
         vector<vector<Cellule>> grille_temp = cellule;
@@ -67,25 +83,19 @@ void Grille :: evolution()
             for(int i=0;i<LARGEUR;i++)
             {
                 int nb_voisin = calcul_voisin(i,j);
-                
-                if (cellule[i][j].getCellule() == true) //si la cellule est vivante
-                {
-                    if (nb_voisin == 2 || nb_voisin ==3) {grille_temp[i][j].setCellule(true) ;} //reste vivante
-                    else {grille_temp[i][j].setCellule(false);} //meurt 
-                }
-                
-                else //si la cellule est morte
-                {
-                    if (nb_voisin == 3) {grille_temp[i][j].setCellule(true);} //deviens vivante
-                    else {grille_temp[i][j].setCellule(false);} //reste morte 
-                }
+                bool vivante = cellule[i][j].getCellule();
 
-            }//for j
+                //c'est la regle (hierarchie Regle) qui decide de l'etat suivant
+                grille_temp[i][j].setCellule(regle->etatSuivant(vivante, nb_voisin));
 
-        }//for i
+            }//for i
+
+        }//for j
         
         cellule = grille_temp;
     }
+
+// _____________________| EXPORT & EDITION |_____________________
 
 vector<vector<int>> Grille::getMatrice()
 {

@@ -1,100 +1,18 @@
+#ifdef _WIN32
 #include <windows.h>
-#include <iostream>
-#include <limits>
-#include <thread>
-#include <chrono>
-#include <vector>
-#include<utility>
-#include <memory>
-#include "cellule.h"
-#include "grille.h"
-#include "fichier.h"
-#include "jeu.h"
-#include "consolle.h"
-#include "GUI.h"
-#include "tests.h"
+#endif
+#include "menu.h"
 
+// _____________________| POINT D'ENTREE DU PROGRAMME |_____________________
 
-using namespace std;
-
-int  main()
+// Utilisation : jeu_de_la_vie.exe [fichier_de_depart.txt]
+// Le fichier passe en parametre est utilise pour la premiere partie (sinon le menu le demande).
+int main(int argc, char* argv[])
 {
-    SetConsoleOutputCP(65001);
-    int testExitCode = 0;
-    while (true)
-    {
-        cout << "----- mode de jeu ----- :" << endl;
-        cout << "0 -> quitter" << endl;
-        cout << "1 -> mode console" << endl;
-        cout << "2 -> mode graphique" << endl;
-        cout << "3 -> mode test unitaire" << endl;
-        cout << "choisissez le mode de jeu : ";
-        int mode;
-        if (!(cin >> mode)) {
-            if (cin.eof()) {
-                return 1;
-            }
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Nom de mode invalide." << endl;
-            continue;
-        }
-
-        if (mode == 0) {
-            return testExitCode;
-        }
-        if (mode == 3) //mode test unitaire
-        {
-            testExitCode = lancerTests() ? 0 : 1;
-            cout << "Appuyez sur Entree pour revenir au menu..." << endl;
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cin.get();
-            continue;
-        }
-
-        unique_ptr<Afficheur> afficheur;
-
-        if (mode == 1) //mode console
-        {
-            afficheur = make_unique<Consolle>();
-        }
-        else if (mode == 2) //mode graphique
-        {
-            afficheur = make_unique<GUI>();
-        }
-        else
-        {
-            cout << "Nom de mode invalide." << endl;
-            continue;
-        }
-
-        cout << "Jeu de la Vie" << endl;
-        cout << "-------------------" << endl;
-
-        string nomfichier;
-        cout << "entrer le nom du fichier source : ";
-        cin >> nomfichier;
-
-        cout << "entrez le nombre d'iterations : ";
-        int nb_iterations;
-        cin >> nb_iterations;
-
-        cout << "entrer le delai (en ms) : ";
-        int delai;
-        cin >> delai;
-
-        Fichier f(nomfichier);
-        if (!f.lire()) {
-            cerr << "Erreur lors de la lecture du fichier." << endl;
-            return 1;
-        }
-
-        int lignes = f.getLignes();
-        int colonnes = f.getColonnes();
-        vector<vector<int>> matrice = f.getMatrice();
-
-        Jeu game(delai, nb_iterations, lignes, colonnes, matrice, move(afficheur), nomfichier);
-        game.executer();
-    }
+#ifdef _WIN32
+    SetConsoleOutputCP(65001); // configure pour utiliser l'encodage UTF-8 (accents + car speciaux)
+#endif
+    string fichier = (argc > 1) ? argv[1] : "";
+    Menu menu(fichier);
+    return menu.lancer();
 }
-//fin 
