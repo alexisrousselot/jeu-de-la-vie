@@ -178,7 +178,7 @@ int Menu::lancer()
         int colonnes = f.getColonnes();
         vector<vector<int>> matrice = f.getMatrice();
 
-        Jeu game(delai, nb_iterations, lignes, colonnes, matrice, move(afficheur));
+        Jeu game(delai, nb_iterations, lignes, colonnes, matrice, move(afficheur), f.getNomFichier());
         game.executer();
     }
 }

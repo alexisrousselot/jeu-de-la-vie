@@ -14,6 +14,7 @@
                 "${workspaceFolder}/src/main.cpp",
                 "${workspaceFolder}/src/Menu.cpp",
                 "${workspaceFolder}/src/cellule.cpp",
+                "${workspaceFolder}/src/etat.cpp",
                 "${workspaceFolder}/src/grille.cpp",
                 "${workspaceFolder}/src/jeu.cpp",
                 "${workspaceFolder}/src/fichier.cpp",

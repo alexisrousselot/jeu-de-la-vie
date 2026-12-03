@@ -58,3 +58,8 @@ vector<vector<int>> Fichier::getMatrice() const
 {
     return matrice;
 }
+
+string Fichier::getNomFichier() const 
+{
+    return nomFichier;
+}

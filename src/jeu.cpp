@@ -10,11 +10,12 @@ using namespace std;
 
 // _____________________| CONSTRUCTEUR |_____________________
 
-Jeu::Jeu(int delai, int nb_iterations, int lignes, int colonnes, const vector<vector<int>>& matrice,unique_ptr<Afficheur>afficheur)
-    : delai(delai), nb_iteration(nb_iterations), grille(colonnes, lignes, matrice),ptrAfficheur(move(afficheur))
+Jeu::Jeu(int delai, int nb_iterations, int lignes, int colonnes, const vector<vector<int>>& matrice, unique_ptr<Afficheur> afficheur,
+         const string& nomFichier)
+    : delai(delai), nb_iteration(nb_iterations), grille(colonnes, lignes, matrice), sauvegarde(nomFichier), ptrAfficheur(move(afficheur))
 {}
 
-// _________________| BOUCLE PRINCIPALE DU JEU |______________
+// _____________________| BOUCLE PRINCIPALE DU JEU |_____________________
 
 void Jeu :: executer() //evolution de la grille et affichage de l'etat de la grille a chaque iteration
 
@@ -24,11 +25,21 @@ void Jeu :: executer() //evolution de la grille et affichage de l'etat de la gri
        
     while(iteration < nb_iteration)
         {
+            vector<vector<int>> avant = grille.getMatrice(); //etat de la grille avant l'evolution
             grille.evolution();
+            vector<vector<int>> apres = grille.getMatrice(); //etat de la grille apres l'evolution
+
             ptrAfficheur->afficher(grille, iteration);
-            sauvegarde.sauvegarder(iteration, grille.getMatrice());
+            sauvegarde.sauvegarder(iteration, apres);
             cout<<endl; 
             cout  <<"ITERATION  = "<<iteration<<endl;
+
+            if (avant == apres) //la grille n'a pas change : l'automate n'evolue plus
+            {
+                cout << "La grille n'evolue plus : arret a l'iteration " << iteration << endl;
+                break;
+            }
+
             this_thread::sleep_for(chrono::milliseconds(delai));
             iteration++;
         }

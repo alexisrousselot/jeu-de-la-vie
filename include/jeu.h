@@ -21,7 +21,8 @@ class Jeu
     Jeu(int d, int i, int l, int h);
 
     Jeu(int delai, int nb_iterations, int lignes, int colonnes,
-    const vector<vector<int>>& matrice, unique_ptr<Afficheur>afficheur);
+    const vector<vector<int>>& matrice, unique_ptr<Afficheur>afficheur,
+    const string& nomFichier);
 
     void executer();
 };

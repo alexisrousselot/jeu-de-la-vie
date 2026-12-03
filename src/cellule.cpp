@@ -1,18 +1,34 @@
-#include "cellule.h"//appel du plan de la classe definis dans .h
+#include "cellule.h"
 
-// _____________________| GETTER & SETTER |_____________________
+using namespace std;
 
-bool Cellule :: getCellule() const//implementation du getter
+// _____________________| CONSTRUCTEURS & AFFECTATION |_____________________
+
+// constructeur : la cellule est morte au depart
+Cellule :: Cellule() : etat(make_unique<EtatMort>()) {}
+
+// constructeur de copie : on clone l'etat
+Cellule :: Cellule(const Cellule& autre) : etat(autre.etat->cloner()) {}
+
+// operateur d'affectation : meme principe
+Cellule& Cellule :: operator=(const Cellule& autre)
 {
-    return Vivant;
+    if (this != &autre)
+    {
+        etat = autre.etat->cloner();
+    }
+    return *this;
 }
 
-//cellulle :: montre que la fonction appartient à la classe cellule
-void Cellule :: setCellule(bool state)//implementation du setter
+// _____________________| GETTER, SETTER & INVERSION |_____________________
+
+// le polymorphisme joue ici : on ne sait pas si etat est vivant ou mort
+bool Cellule :: getCellule() const { return etat->estVivant(); }
+
+void Cellule :: setCellule(bool vivante)
 {
-    Vivant=state;//ecrase la valeur precedement definie dans private
+    if (vivante) { etat = make_unique<EtatVivant>(); }
+    else         { etat = make_unique<EtatMort>(); }
 }
 
-// _____________________| CONSTRUCTEUR |_____________________
-
-Cellule :: Cellule(){Vivant=false;}
+void Cellule :: inverser() { etat = etat->inverser(); }

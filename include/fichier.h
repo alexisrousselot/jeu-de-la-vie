@@ -24,4 +24,5 @@ public:
     int getLignes() const;
     int getColonnes() const;
     vector<vector<int>> getMatrice() const;
+    string getNomFichier() const;
 };
