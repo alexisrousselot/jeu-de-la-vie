@@ -14,7 +14,7 @@ Jeu::Jeu(int delai, int nb_iterations, int lignes, int colonnes, const vector<ve
     : delai(delai), nb_iteration(nb_iterations), grille(colonnes, lignes, matrice),ptrAfficheur(move(afficheur))
 {}
 
-// _____________________| BOUCLE PRINCIPALE DU JEU |_____________________
+// _________________| BOUCLE PRINCIPALE DU JEU |______________
 
 void Jeu :: executer() //evolution de la grille et affichage de l'etat de la grille a chaque iteration
 

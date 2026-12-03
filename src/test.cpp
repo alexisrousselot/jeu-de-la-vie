@@ -5,6 +5,30 @@
 
 using namespace std;
 
+// _____________________| AFFICHAGE D'UNE GRILLE DE TEST |_____________________
+
+// Affiche une matrice de 0 et 1 dans le terminal (comme en mode console, mais sans effacer l'ecran)
+static void afficherMatrice(const vector<vector<int>>& matrice)
+{
+    int lignes = matrice.size();
+    for (int y = 0; y < lignes; y++)
+    {
+        int colonnes = matrice[y].size();
+        for (int x = 0; x < colonnes; x++)
+        {
+            if (matrice[y][x] == 1)
+            {
+                cout << "\u2588\u2588"; // cellule vivante (carre plein)
+            }
+            else
+            {
+                cout << "\u2591\u2591"; // cellule morte (carre vide)
+            }
+        }
+        cout << endl; // retour a la ligne a la fin de chaque rangee
+    }
+}
+
 // _____________________| MOTEUR DE TEST D'UNE GRILLE |_____________________
 
 bool testerGrille(const vector<vector<int>>& depart, int nbIterations,
@@ -24,7 +48,17 @@ bool testerGrille(const vector<vector<int>>& depart, int nbIterations,
         grille.evolution();                    // on joue nbIterations iterations
     }
 
-    return grille.getMatrice() == attendue;    // on compare avec la grille attendue
+    // On recupere la matrice obtenue apres les evolutions
+    vector<vector<int>> obtenue = grille.getMatrice();
+
+    // Affichage visuel de la grille avant et apres le test
+    cout << endl << "Grille de depart :" << endl;
+    afficherMatrice(depart);
+
+    cout << "Grille obtenue (apres " << nbIterations << " iteration(s)) :" << endl;
+    afficherMatrice(obtenue);
+
+    return obtenue == attendue;    // on compare avec la grille attendue
 }
 
 // _____________________| AFFICHAGE DU RESULTAT |_____________________
@@ -33,6 +67,7 @@ static bool verifier(const string& nom, bool resultat)
 {
     if (resultat) { cout << "[OK]    " << nom << endl; }
     else          { cout << "[ECHEC] " << nom << endl; }
+    cout << "-------------------------------------" << endl;
     return resultat;
 }
 
