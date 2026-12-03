@@ -5,6 +5,20 @@
 
 using namespace std;
 
+// Affiche une grille (matrice de 0 et de 1) avec un titre
+static void afficherMatrice(const string& titre, const vector<vector<int>>& matrice)
+{
+    cout << titre << endl;
+    for (size_t i = 0; i < matrice.size(); i++)
+    {
+        for (size_t j = 0; j < matrice[i].size(); j++)
+        {
+            cout << matrice[i][j] << " ";
+        }
+        cout << endl;
+    }
+}
+
 bool testerGrille(const vector<vector<int>>& depart, int nbIterations,
                   const vector<vector<int>>& attendue)
 {
@@ -17,12 +31,19 @@ bool testerGrille(const vector<vector<int>>& depart, int nbIterations,
 
     Grille grille(largeur, hauteur, depart);   // on cree la grille de depart
 
+    afficherMatrice("Grille d'entree :", depart);   // affichage de la grille d'entree
+
     for (int i = 0; i < nbIterations; i++)
     {
         grille.evolution();                    // on joue nbIterations iterations
     }
 
-    return grille.getMatrice() == attendue;    // on compare avec la grille attendue
+    vector<vector<int>> obtenue = grille.getMatrice();
+
+    cout << "Grille de sortie apres " << nbIterations << " iteration(s) :" << endl;
+    afficherMatrice("", obtenue);                   // affichage de la grille de sortie
+
+    return obtenue == attendue;                // on compare avec la grille attendue
 }
 
 // Affiche le resultat d'un test et le retourne
@@ -89,6 +110,7 @@ bool lancerTests()
         {0,0,0,0,0,0,0,0},
         {0,0,0,0,0,0,0,0},
         {0,0,0,0,0,0,0,0} };
+
 
     bool toutEstBon = true;
     if (!verifier("clignotant, 1 iteration", testerGrille(clignotant, 1, clignotant1))) toutEstBon = false;

@@ -105,11 +105,11 @@ vector<vector<int>> Grille::getMatrice()
     return matrice;
 }
 
-void Grille :: inverserCellule(int x, int y) //inverse le case 
+void Grille :: inverserCellule(int x, int y) //inverse la case
 {
-    if ( x<0 || x>LARGEUR || y<0 || y>HAUTEUR ) //verifie si le curseur n'est pas en dehos de la fenetre
+    if ( x<0 || x>=LARGEUR || y<0 || y>=HAUTEUR ) //verifie que le clic est dans la grille
     {
         return;
     }
-  cellule[x][y].setCellule(!cellule[x][y].getCellule()); // inverse l'etat 0->1 / 1>0  
+    cellule[x][y].inverser(); // vivant -> mort / mort -> vivant (polymorphisme)
 }

@@ -2,6 +2,7 @@
 #include "sauvegarde.h"
 #include <fstream>
 #include <filesystem>
+#include <ctime>
 
 using namespace std;
 
@@ -10,10 +11,22 @@ Sauvegarde::Sauvegarde():nom_dossier("sauvegarde")
     filesystem::create_directories(nom_dossier);
 }
 
-Sauvegarde::Sauvegarde(const string& dossier) : nom_dossier(dossier)
+// nomFichierEntree : fichier de depart (ex: "jdv.txt")
+// le dossier cree est : jdv_out/AAAA-MM-JJ_HH-MM-SS  (un nouveau dossier a chaque execution)
+Sauvegarde::Sauvegarde(const string& nomFichierEntree)
 {
+    // nom du fichier sans dossier ni extension : "data/jdv.txt" -> "jdv"
+    string nomBase = filesystem::path(nomFichierEntree).stem().string();
+
+    // date et heure de l'execution
+    time_t maintenant = time(nullptr);
+    char horodatage[32];
+    strftime(horodatage, sizeof(horodatage), "%Y-%m-%d_%H-%M-%S", localtime(&maintenant));
+
+    nom_dossier = nomBase + "_out/" + horodatage;
     filesystem::create_directories(nom_dossier);
 }
+
 bool Sauvegarde::sauvegarder(int iteration, const vector<vector<int>>& matrice)
 {
     // A. Créer le chemin du fichier (ex: "output/iteration_0.txt")

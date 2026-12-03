@@ -1,16 +1,30 @@
-//utilisation des fonctions de la classe Cellule
+#include "cellule.h"
 
-#include "cellule.h"//appel du plan de la classe definis dans .h
+using namespace std;
 
-bool Cellule :: getCellule() const//implementation du getter
+// constructeur : la cellule est morte au depart
+Cellule :: Cellule() : etat(make_unique<EtatMort>()) {}
+
+// constructeur de copie : on clone l'etat
+Cellule :: Cellule(const Cellule& autre) : etat(autre.etat->cloner()) {}
+
+// operateur d'affectation : meme principe
+Cellule& Cellule :: operator=(const Cellule& autre)
 {
-    return Vivant;
-}
-//cellulle :: montre que la fonction appartient à la classe cellule
-void Cellule :: setCellule(bool state)//implementation du setter
-{
-    Vivant=state;//ecrase la valeur precedement definie dans private
+    if (this != &autre)
+    {
+        etat = autre.etat->cloner();
+    }
+    return *this;
 }
 
-//constructeur (initialisation de la celule a morte)
-Cellule :: Cellule(){Vivant=false;}
+// le polymorphisme joue ici : on ne sait pas si etat est vivant ou mort
+bool Cellule :: getCellule() const { return etat->estVivant(); }
+
+void Cellule :: setCellule(bool vivante)
+{
+    if (vivante) { etat = make_unique<EtatVivant>(); }
+    else         { etat = make_unique<EtatMort>(); }
+}
+
+void Cellule :: inverser() { etat = etat->inverser(); }

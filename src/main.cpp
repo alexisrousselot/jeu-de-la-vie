@@ -93,7 +93,7 @@ int  main()
         int colonnes = f.getColonnes();
         vector<vector<int>> matrice = f.getMatrice();
 
-        Jeu game(delai, nb_iterations, lignes, colonnes, matrice, move(afficheur));
+        Jeu game(delai, nb_iterations, lignes, colonnes, matrice, move(afficheur), nomfichier);
         game.executer();
     }
 }

@@ -1,19 +1,21 @@
 #pragma once
-#include <vector>
+#include <memory>
+#include "etat.h"
 
-
-class Cellule //creation de la classe cellule
+// Une cellule possede un etat (vivant ou mort) manipule par polymorphisme.
+class Cellule
 {
     private:
-    bool Vivant;//variable booleenne (true ou false) pour connaitre l'etat de la cellule
+    std::unique_ptr<Etat> etat;   // pointeur vers l'etat courant
 
     public:
-    //declaration du getter
-    bool getCellule() const;
-    
-    //declaration du setter
-    void setCellule(bool state);
-    
-    //declaration du constructeur
-    Cellule();
+    Cellule();                              // une cellule est morte au depart
+    Cellule(const Cellule& autre);          // copie profonde (clone de l'etat)
+    Cellule& operator=(const Cellule& autre);
+    Cellule(Cellule&&) = default;
+    Cellule& operator=(Cellule&&) = default;
+
+    bool getCellule() const;                // vrai si la cellule est vivante
+    void setCellule(bool vivante);          // change l'etat (true = vivant)
+    void inverser();                        // vivant <-> mort
 };
