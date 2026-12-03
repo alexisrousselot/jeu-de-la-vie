@@ -1,6 +1,6 @@
 # Jeu de la Vie — C++17 & SFML 3.1
 
-Implémentation orientée objet en **C++17** de l'automate cellulaire du **Jeu de la Vie** de John Conway, réalisée par **Groupe 3 cpiA2 INFO CESI NICE**.  
+Implémentation orientée objet en **C++17** de l'automate cellulaire du **Jeu de la Vie** de John Conway.  
 Le projet propose une grille **torique** configurable par fichier texte, une sauvegarde automatique à chaque génération, deux moteurs de rendu polymorphiques (**Console UTF-8** et **Interface graphique SFML 3.1**) avec édition interactive à la souris, ainsi qu'une suite de **tests unitaires** intégrée.
 
 ---
