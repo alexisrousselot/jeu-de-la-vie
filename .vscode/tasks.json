@@ -27,7 +27,7 @@
                 "-lsfml-window",
                 "-lsfml-system",
                 "-o",
-                "${workspaceFolder}/jeu_de_la_vie.exe"
+                "${workspaceFolder}/bin/jeu_de_la_vie.exe"
             ],
             "options": {
                 "cwd": "${workspaceFolder}",

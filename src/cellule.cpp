@@ -1,8 +1,7 @@
 #include "cellule.h"
-
 using namespace std;
 
-// _____________________| CONSTRUCTEURS & AFFECTATION |_____________________
+// ____________| CONSTRUCTEURS & AFFECTATION |_____________________
 
 // constructeur : la cellule est morte au depart
 Cellule :: Cellule() : etat(make_unique<EtatMort>()) {}
@@ -13,14 +12,14 @@ Cellule :: Cellule(const Cellule& autre) : etat(autre.etat->cloner()) {}
 // operateur d'affectation : meme principe
 Cellule& Cellule :: operator=(const Cellule& autre)
 {
-    if (this != &autre)
-    {
-        etat = autre.etat->cloner();
-    }
+    if (this != &autre)//
+        {
+            etat = autre.etat->cloner();
+        }
     return *this;
 }
 
-// _____________________| GETTER, SETTER & INVERSION |_____________________
+// ______________| GETTER, SETTER & INVERSION |__________________
 
 // le polymorphisme joue ici : on ne sait pas si etat est vivant ou mort
 bool Cellule :: getCellule() const { return etat->estVivant(); }

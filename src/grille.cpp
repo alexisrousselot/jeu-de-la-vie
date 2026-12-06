@@ -5,14 +5,7 @@
 
 using namespace std;
 
-// _____________________| CONSTRUCTEURS |_____________________
-
- Grille :: Grille(int l, int h)
- {
-    LARGEUR = l;
-    HAUTEUR = h;
-    cellule = vector<vector<Cellule>>(l, vector<Cellule>(h));
- } 
+// _____________________| CONSTRUCTEUR |_____________________
 
 Grille :: Grille(int largeur, int hauteur, const vector<vector<int>>& matrice)
     : LARGEUR(largeur), HAUTEUR(hauteur),

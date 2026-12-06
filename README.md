@@ -1,106 +1,132 @@
-# Jeu de la Vie — C++17 & SFML 3.1
+# Jeu de la Vie (Conway's Game of Life) — Groupe 3 
 
-Implémentation orientée objet en **C++17** de l'automate cellulaire du **Jeu de la Vie** de John Conway, réalisée par **Groupe 3 cpiA2 INFO CESI NICE**.  
-Le projet propose une grille **torique** configurable par fichier texte, une sauvegarde automatique à chaque génération, deux moteurs de rendu polymorphiques (**Console UTF-8** et **Interface graphique SFML 3.1**) avec édition interactive à la souris, ainsi qu'une suite de **tests unitaires** intégrée.
-
----
-
-## Sommaire
-
-1. [Règles de simulation](#1-règles-de-simulation)
-2. [Fonctionnalités](#2-fonctionnalités)
-3. [Arborescence du projet](#3-arborescence-du-projet)
-4. [Architecture orientée objet](#4-architecture-orientée-objet)
-5. [Format des fichiers de grille (.txt)](#5-format-des-fichiers-de-grille-txt)
-6. [Prérequis, compilation et exécution](#6-prérequis-compilation-et-exécution)
-7. [Guide d'utilisation](#7-guide-dutilisation)
+Implémentation orientée objet en **C++17** de l'automate cellulaire *Jeu de la Vie* de John Conway, avec double interface d'affichage (**terminal** et **interface graphique SFML**), sauvegarde horodatée des générations et suite de tests unitaires intégrée.
 
 ---
 
-## 1. Règles de simulation
+## 1. Principe et règles implémentées
 
-La grille évolue de manière synchrone à chaque itération en fonction des **8 voisines** immédiates de chaque cellule :
+La grille évolue selon les règles classiques de Conway :
 
-- **Survie** : une cellule vivante ayant **2 ou 3** voisines vivantes reste en vie.
-- **Naissance** : une cellule morte ayant exactement **3** voisines vivantes devient vivante.
-- **Mort** : dans tous les autres cas (`< 2` : isolement, `> 3` : surpopulation), la cellule meurt ou reste morte.
-- **Grille torique** : les bords opposés communiquent entre eux (le bord gauche rejoint le bord droit, et le haut rejoint le bas grâce au calcul modulo).
+- **Survie** : une cellule vivante reste vivante si elle possède **2 ou 3** voisines vivantes.
+
+- **Naissance** : une cellule morte devient vivante si elle possède exactement **3** voisines vivantes.
+
+- **Mort** : dans tous les autres cas (isolement ou surpopulation), la cellule meurt ou reste morte.
+
+### Spécificités 
+- **Grille torique** : le voisinage (8 voisins) est calculé avec un modulo sur la largeur et la hauteur (`(x + i + LARGEUR) % LARGEUR`). Les bords gauche/droite et haut/bas communiquent sans effet de frontière.
+
+- **Arrêt automatique sur état stable** : à chaque itération, le moteur compare l'état avant et après évolution (`avant == apres`). Si la grille n'évolue plus, la simulation s'arrête proprement avant d'atteindre la limite d'itérations.
 
 ---
 
 ## 2. Fonctionnalités
 
-- **Menu de démarrage sécurisé** avec validation des entrées clavier (`1`, `2` ou `3`) :
-  - **Mode 1 — Console** : affichage fluide dans le terminal en blocs Unicode (`██` pour une cellule vivante, `░░` pour une cellule morte).
-  - **Mode 2 — Graphique (SFML 3.1.0)** :
-    - Fenêtre graphique adaptée automatiquement aux dimensions de la grille (`20 × 20` px par cellule).
-    - **Phase d'édition interactive** avant le lancement : **clic gauche** pour placer ou retirer des cellules sur la grille chargée, puis touche **`Espace`** pour démarrer la simulation.
-    - Numéro d'itération affiché en temps réel dans le titre de la fenêtre.
-  - **Mode 3 — Tests unitaires** : exécution automatique de 5 vérifications sur les motifs de référence (*clignotant*, *grille rectangulaire*, *bloc stable*, *planeur*).
-- **Lecture de grille initiale** depuis un fichier `.txt` (comme `jdv.txt`), avec redemande automatique si le nom saisi est introuvable.
-- **Paramétrage dynamique** du nombre d'itérations et du délai (en millisecondes) entre deux générations.
-- **Sauvegarde automatique** de chaque génération dans `sauvegarde/iteration_<n>.txt`, dans le même format que le fichier d'entrée (chaque sauvegarde peut donc être rechargée comme nouvelle grille de départ).
-- **Portabilité Windows clé en main** : la bibliothèque **SFML 3.1.0** (en-têtes, `.dll.a` et `.dll`) est directement incluse dans `external/SFML/`. Aucun téléchargement supplémentaire de SFML n'est nécessaire après un `git clone`.
+- **Menu interactif prenant en compte les erreurs** (`Menu`) : validation des entrées sur `cin` afin d'éviter les boucles infinies en cas de saisie invalide, puis retour automatique au menu à la fin de chaque action.
+- **Chargement depuis fichier `.txt`** (`Fichier`) : lecture des dimensions et de la matrice initiale (ex. `jdv.txt`).
+- **Sauvegarde automatique** (`Sauvegarde`) : exporte chaque génération au format texte dans un dossier horodaté `<nom>_out/AAAA-MM-JJ_HH-MM-SS/iteration_<n>.txt`.
+
+### Utilisation et déroulement des modes
+
+Au lancement, le programme affiche le menu principal avec 4 choix :
+
+1. **`1` — Mode Console**
+   - **Paramétrage** : saisie du nom du fichier source (ex. `jdv.txt`), du nombre d'itérations (`> 0`) et du délai entre deux générations en millisecondes (`>= 0`).
+   - **Déroulement** : à chaque itération, le terminal est rafraîchi et affiche la grille en Unicode UTF-8 (caracteres speciaux) afin de rendre cela plus visuel que de simples 0 et 1 (`██` pour une cellule vivante, `░░` pour une cellule morte) suivie du numéro d'itération.
+   - **Fin** : chaque génération est sauvegardée sur disque et rangee dans des dossiers orodatés; la simulation s'arrête à la limite demandée (ou plus tôt si la grille devient stable) puis revient au menu principal.
+
+2. **`2` — Mode Graphique (SFML)**
+   - **Paramétrage** : mêmes saisies initiales qu'en mode console (fichier source, nombre d'itérations, délai en ms).
+   - **Phase d'édition interactive** : la fenêtre SFML s'ouvre sur la grille chargée (cellules vertes = vivantes, grises = mortes). Vous pouvez modifier le motif avant de lancer :
+     - **Clic gauche** possibilité de cliquer sur une cellule pour inverser son état (vivante ↔ morte) --> permet d'ajouter des motifs avant la simulation;
+     - **Touche `Espace`** pour démarrer la simulation ;
+     - **Croix de la fenêtre** pour fermer l'affichage.
+   - **Simulation** : la grille évolue au rythme du délai configuré, avec le numéro d'itération affiché dans le titre de la fenêtre et une sauvegarde automatique à chaque iteration dans un fichier txt rangé dans un dossier orodaté , avant de revenir au menu.
+
+3. **`3` — Mode Tests unitaires**
+   - **Déroulement** : exécute directement les 5 scénarios de vérification (aucun fichier ni paramètre à saisir), affiche les grilles de départ et d'arrivée ainsi que le résultat `[OK]` ou `[ECHEC]` en fonction du resulat de chaque comparaisons pour chaque cas.
+   - **Fin** : appuyer sur `Entrée` pour revenir au menu principal.
+
+4. **`0` — Quitter**
+   - Ferme proprement le programme et retourne le code de sortie (`0` si tout est conforme).
 
 ---
 
-## 3. Arborescence du projet
+## 3. Architecture orientée objet & Diagrammes UML
+
+Le code est structuré en couches indépendantes afin de séparer la logique métier, les entrées/sorties et le rendu :
+
+| Couche | Classes / Fichiers | Rôle |
+| :--- | :--- | :--- |
+| **Contrôleur** | `Menu`, `Jeu` | `Menu` gère l'interaction utilisateur et instancie la partie ; `Jeu` orchestre la boucle d'itération, l'affichage et la sauvegarde. |
+| **Modèle** | `Grille`, `Cellule`, `Etat`, `EtatVivant`, `EtatMort` | `Grille` applique les règles de Conway sur une matrice 2D ; `Cellule` encapsule son état courant via un objet `Etat` polymorphe. |
+| **Vue** | `Afficheur`, `Console`, `GUI` | `Afficheur` définit l'interface abstraite (`afficher`, `editer`) implémentée par `Console` et `GUI`. |
+| **Entrées / Sorties** | `Fichier`, `Sauvegarde` | Lecture du fichier d'entrée et écriture des matrices générées à chaque itération. |
+| **Tests** | `test.h`, `test.cpp` | Fonctions `testerGrille()` et `lancerTests()` validant 5 scénarios de référence. |
+
+### Choix de conception clés
+- **Polymorphisme de vue** : `Jeu` manipule un `std::unique_ptr<Afficheur>` sans dépendre du mode choisi (`Console` ou `GUI`).
+- **État (*State Pattern*)** : l'état d'une `Cellule` est modélisé par les classes `EtatVivant` et `EtatMort` héritant de la classe abstraite `Etat` (`estVivant()`, `inverser()`, `cloner()`), avec copie dans `Cellule`.
+- **Gestion mémoire RAII** : aucune allocation manuelle brute (`new`/`delete`) ; la durée de vie des états et de l'afficheur est garantie par `std::unique_ptr`.
+
+### Documentation UML
+
+#### Diagramme de classes ([source Mermaid](diagramme_classe.md))
+![Diagramme de classes](docs/diagramme_classe.png)
+
+#### Diagramme de séquence ([source Mermaid](diagramme_sequence.md))
+![Diagramme de séquence](docs/diagramme_sequence.png)
+
+#### Diagramme d'activité ([source Mermaid](diagramme_activite.md))
+![Diagramme d'activité](docs/diagramme_activite.png)
+
+---
+
+## 4. Arborescence du dépôt
 
 ```text
 jeu-de-la-vie/
-├── .vscode/
-│   ├── c_cpp_properties.json   # Configuration IntelliSense C++17
-│   ├── launch.json             # Configuration de lancement / débogage (GDB + PATH SFML)
-│   └── tasks.json              # Tâche de compilation g++
-├── external/
-│   └── SFML/                   # SFML 3.1.0 embarquée (include/, lib/, bin/)
-├── include/                    # Fichiers d'en-tête (.h)
-│   ├── afficheur.h             # Interface abstraite d'affichage et d'édition
-│   ├── cellule.h               # Classe Cellule
-│   ├── console.h               # Classe Console (affichage terminal)
-│   ├── fichier.h               # Classe Fichier (lecture .txt)
-│   ├── grille.h                # Classe Grille (logique métier & topologie torique)
-│   ├── GUI.h                   # Classe GUI (affichage & édition SFML)
-│   ├── jeu.h                   # Classe Jeu (orchestration de la simulation)
-│   ├── sauvegarde.h            # Classe Sauvegarde (écriture iteration_N.txt)
-│   └── test.h                  # Déclarations des tests unitaires
-├── src/                        # Fichiers d'implémentation (.cpp)
-│   ├── cellule.cpp
-│   ├── console.cpp
-│   ├── fichier.cpp
-│   ├── grille.cpp
-│   ├── GUI.cpp
-│   ├── jeu.cpp
-│   ├── main.cpp                # Point d'entrée et menu utilisateur
-│   ├── sauvegarde.cpp
-│   └── test.cpp
-├── flowchart.md                # Diagramme de classes UML (Mermaid)
-├── jdv.txt                     # Exemple de grille initiale (20 × 30)
+├── .vscode/                 # Configuration build & debug VS Code (tasks.json, launch.json)
+├── docs/                    # Diagrammes UML exportés en PNG
+├── external/SFML/           # SFML 3.1.0 
+├── include/                 # Fichiers d'en-tête (.h)
+│   ├── afficheur.h          # Interface abstraite d'affichage et d'édition (Afficheur)
+│   ├── cellule.h            # Classe Cellule encapsulant un std::unique_ptr<Etat>
+│   ├── console.h            # Affichage terminal UTF-8 (Console, hérite de Afficheur)
+│   ├── etat.h               # Hiérarchie du patron État (Etat, EtatVivant, EtatMort)
+│   ├── fichier.h            # Lecture de la grille initiale depuis un .txt (Fichier)
+│   ├── grille.h             # Grille torique 2D et règles de Conway (Grille)
+│   ├── GUI.h                # Interface graphique SFML 3.1.0 (GUI, hérite de Afficheur)
+│   ├── jeu.h                # Moteur de simulation (Jeu)
+│   ├── menu.h               # Menu interactif et validation des saisies (Menu)
+│   ├── sauvegarde.h         # Export horodaté des itérations (Sauvegarde)
+│   └── test.h               # Déclarations de la suite de tests unitaires (testerGrille, lancerTests)
+├── src/                     # Fichiers sources (.cpp)
+│   ├── main.cpp             # Point d'entrée (encodage UTF-8 console + lancement du Menu)
+│   ├── menu.cpp             # Implémentation du menu et orchestration des parties
+│   ├── jeu.cpp              # Boucle d'évolution, détection d'état stable et temporisation
+│   ├── grille.cpp           # Calcul torique des voisins, évolution et inversion de cellule
+│   ├── cellule.cpp          # Copie profonde (cloner()) et changement d'état d'une cellule
+│   ├── etat.cpp             # Comportements de EtatVivant et EtatMort
+│   ├── console.cpp          # Rendu terminal ANSI / Unicode (██ / ░░)
+│   ├── GUI.cpp              # Fenêtre SFML, édition au clic souris et rendu par itération
+│   ├── fichier.cpp          # Lecture et parsing de la matrice depuis le disque
+│   ├── sauvegarde.cpp       # Création des dossiers horodatés et écriture des iteration_<n>.txt
+│   └── test.cpp             # Implémentation des 5 tests unitaires
+├── diagramme_activite.md    # Diagramme d'activité UML
+├── diagramme_classe.md      # Diagramme de classes UML
+├── diagramme_sequence.md    # Diagramme de séquence UML
+├── jdv.txt                  # Exemple de grille initiale (20 lignes x 30 colonnes)
+├── lancer_jeu.bat           # Lanceur autonome hors VS Code (double-clic)
 └── README.md
 ```
 
 ---
 
-## 4. Architecture orientée objet
+## 5. Format du fichier d'entrée
 
-Le code est découpé en **4 couches** indépendantes (le diagramme UML complet est consultable dans [`flowchart.md`](./flowchart.md)) :
-
-| Couche | Classes / Modules | Responsabilité |
-| :--- | :--- | :--- |
-| **Modèle** | `Cellule`, `Grille` | Stocke l'état des cellules, calcule les voisins toriques et applique les règles d'évolution sur une grille temporaire. |
-| **Vue (Polymorphisme)** | `Afficheur`, `Console`, `GUI` | Définit un contrat commun (`afficher`, `editer`) manipulé via `std::unique_ptr<Afficheur>`, isolant `Jeu` du support d'affichage. |
-| **Entrées / Sorties** | `Fichier`, `Sauvegarde` | Charge la matrice de départ (`std::ifstream`) et exporte chaque génération dans `sauvegarde/` (`std::ofstream` + `std::filesystem`). |
-| **Contrôleur & Tests** | `Jeu`, `main.cpp`, `test` | Configure la session, coordonne le cycle *édition → évolution → affichage → sauvegarde* et valide le moteur via `lancerTests()`. |
-
----
-
-## 5. Format des fichiers de grille (`.txt`)
-
-Un fichier source (ex. `jdv.txt`) est un fichier texte composé :
-1. Sur la **1ʳᵉ ligne** : `nombre_de_lignes nombre_de_colonnes`
-2. Sur les **lignes suivantes** : la matrice d'états séparés par des espaces (`1` = cellule vivante, `0` = cellule morte).
-
-**Exemple (clignotant dans une grille `5 × 5`) :**
+Le fichier texte source contient les dimensions `lignes colonnes` sur la première ligne, suivies de la matrice de `0` (morte) et de `1` (vivante) séparés par des espaces :
 
 ```text
 5 5
@@ -111,60 +137,46 @@ Un fichier source (ex. `jdv.txt`) est un fichier texte composé :
 0 0 0 0 0
 ```
 
+Un exemple prêt à l'emploi (`20 30`) est fourni dans [jdv.txt](jdv.txt).
+
 ---
 
-## 6. Prérequis, compilation et exécution
+## 6. Compilation et exécution (Windows)
 
 ### Prérequis
-- **Windows 64 bits**
-- Compilateur **GCC / MinGW-w64 (`g++`)** compatible **C++17** (par exemple via [MSYS2](https://www.msys2.org/) dans `C:\msys64\ucrt64\bin`)
-- **VS Code** (recommandé, avec l'extension *C/C++*)
+- Compilateur **`g++` (MSYS2 UCRT64)** supportant **C++17**.
+- **Aucune installation externe de SFML n'est nécessaire** : la bibliothèque **SFML 3.1.0** (en-têtes, bibliothèques d'édition de liens et DLL) est déjà incluse dans `external/SFML/`.
 
-### Option A — Depuis VS Code (recommandé)
-1. Ouvrir le dossier `jeu-de-la-vie` dans VS Code.
-2. Aller dans l'onglet **Exécuter et déboguer** (`Ctrl + Shift + D`).
-3. Vérifier que la configuration **« Lancer le jeu »** est sélectionnée en haut à gauche.
-4. Appuyer sur **`F5`** : le projet est compilé automatiquement puis lancé dans une console externe avec le `PATH` SFML déjà configuré.
+### Option A — Lancement direct hors VS Code
+Double-cliquez simplement sur **`lancer_jeu.bat`** à la racine du dépôt : le script configure le `PATH` vers les DLL SFML embarquées (compile `jeu_de_la_vie.exe` si absent) puis lance le jeu dans un terminal Windows UTF-8.
 
-### Option B — En ligne de commande (PowerShell)
-Depuis la racine du projet :
+### Option B — Via VS Code
+- **`Ctrl + Shift + B`** : compile l'ensemble du projet dans `jeu_de_la_vie.exe`.
+- **`F5`** : compile et lance le programme dans le terminal configuré avec les DLL SFML.
+
+### Option C — En ligne de commande (PowerShell)
 
 ```powershell
-# 1. Ajouter g++ (si MSYS2 n'est pas déjà dans le PATH) et les DLL SFML embarquées
 $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH;$PWD\external\SFML\bin"
 
-# 2. Compiler tous les fichiers sources en C++17
-g++ -g -std=c++17 -Iinclude -Iexternal/SFML/include `
-    src/main.cpp src/cellule.cpp src/grille.cpp src/jeu.cpp `
-    src/fichier.cpp src/sauvegarde.cpp src/GUI.cpp src/console.cpp src/test.cpp `
+g++ -Wall -Wextra -g -std=c++17 -Iinclude -Iexternal/SFML/include `
+    src/main.cpp src/Menu.cpp src/cellule.cpp src/etat.cpp src/grille.cpp `
+    src/jeu.cpp src/fichier.cpp src/sauvegarde.cpp src/GUI.cpp src/console.cpp src/test.cpp `
     -Lexternal/SFML/lib -lsfml-graphics -lsfml-window -lsfml-system `
     -o jeu_de_la_vie.exe
 
-# 3. Lancer l'exécutable
 .\jeu_de_la_vie.exe
 ```
 
 ---
 
-## 7. Guide d'utilisation
+## 7. Tests unitaires
 
-Au lancement du programme, choisissez le mode souhaité :
+Pour vérifier l'intégrité du moteur de simulation, lancer l'exécutable et choisir l'option **`3 > mode test unitaire`**.  
+La suite exécute automatiquement 5 vérifications avec affichage avant/après dans la console :
 
-```text
-_________| mode de jeu |______ :
-1 > mode console
-2 > mode graphique
-3 > mode test unitaire
-choisissez le mode de jeu :
-```
-
-- **En choisissant `1` (Console) ou `2` (Graphique)** :
-  1. Entrez le chemin du fichier de départ (par exemple `jdv.txt`, ou une sauvegarde existante comme `sauvegarde/iteration_5.txt`).
-  2. Entrez le **nombre d'itérations** à simuler (ex. `50`).
-  3. Entrez le **délai en millisecondes** entre deux générations (ex. `150`).
-  4. *(En mode Graphique uniquement)* : cliquez avec le **bouton gauche de la souris** sur la fenêtre pour ajouter ou supprimer des cellules, puis appuyez sur **`Espace`** pour démarrer l'évolution.
-- **En choisissant `3` (Tests unitaires)** :
-  - Les 5 tests automatiques s'exécutent immédiatement et affichent `[OK]` ou `[ECHEC]` pour chaque cas sans demander de fichier.
-
----
-
+1. **Clignotant (1 itération)** : passage d'une barre verticale à horizontale (oscillateur de période 2).
+2. **Clignotant (2 itérations)** : retour exact à la configuration initiale.
+3. **Grille rectangulaire (5 × 7)** : vérification de l'indépendance entre largeur et hauteur.
+4. **Bloc (10 itérations)** : validation d'une structure stable (2 × 2).
+5. **Planeur (*Glider*, 4 itérations)** : vérification du déplacement diagonal d'une case après 4 générations.

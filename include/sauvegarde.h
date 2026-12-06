@@ -1,4 +1,4 @@
-# pragma once
+#pragma once
 #include<string>
 #include<vector>
 using namespace std;
@@ -12,6 +12,5 @@ class Sauvegarde
         
     public:
         bool sauvegarder(int iteration, const vector<vector<int>>& matrice);
-        Sauvegarde();
         Sauvegarde(const string& dossier);
 };

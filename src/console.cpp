@@ -13,19 +13,16 @@ void Console :: afficher(const Grille& grille, int delai)
             {
                 if (grille.estVivante(x, y) == false) 
                 {
-                   
                     cout << "\u2591\u2591" ;//affichage d'un carré vide
-                   //cout << "0 " ;
                 }
                 else 
                 {
                     cout << "\u2588\u2588" ;//affichage d'un carré plein
-                    //cout << "1 " ;
                 }
                 
-            }//for y
+            }//fin for y
             cout << endl ;
-        }
+        }//fin forx
         cout << endl ;
     }
 

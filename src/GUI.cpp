@@ -1,20 +1,14 @@
 #include "GUI.h"
-#include <SFML/Graphics.hpp>
-#include <vector>
-#include <ctime>
-#include <cstdlib>
-#include <optional>
-#include "grille.h"
 
 // _____________________| INITIALISATION DE LA FENETRE |_____________________
 
-void GUI :: initialiserFenetre(const Grille& grille)
+void GUI :: initialiserFenetre(const Grille& grille)//creation de la fenetre graphique
 {
-   if(!fenetreCree)
+   if(!fenetreCree)//verifie si la fenetre a deja ete cree
         {
-        const int Largeur = grille.getLargeur()*tailleCellule;
-        const int Hauteur = grille.getHauteur()*tailleCellule;
-        window.create(sf::VideoMode({static_cast<unsigned int>(Largeur), 
+        const int Largeur = grille.getLargeur()*tailleCellule;//calcul de la largeur de la fenetre en fonction de la taille de la grille
+        const int Hauteur = grille.getHauteur()*tailleCellule;//calcul de la hauteur de la fenetre en fonction de la taille de la grille
+        window.create(sf::VideoMode({static_cast<unsigned int>(Largeur),//calcul de la largeur de la fenetre en fonction de la taille de la grille 
                                      static_cast<unsigned int>(Hauteur)}), "Jeu de la vie"); 
         fenetreCree = true;  
         }
@@ -42,8 +36,8 @@ void GUI :: dessinerFenetre(const Grille& grille,const string& titre)
                     
                     
                 window.draw(cellule);
-            }
-        }
+            }//fin for y
+        }//fin for x
 
     window.setTitle(titre);
     window.display();
@@ -104,7 +98,6 @@ void GUI :: editer(Grille& grille) //gere les interactions utilisateur
 
 void GUI :: afficher(const Grille& grille, int iterations) // creation de la fenetre et affichage de la grille
 {
-        int x, y;
         initialiserFenetre(grille);
 
         if (!window.isOpen()) //verifie si la fenetre est ouverte

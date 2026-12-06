@@ -6,7 +6,7 @@
       "type": "cppdbg",
       "request": "launch",
       "preLaunchTask": "Compiler le projet",
-      "program": "${workspaceFolder}\\jeu_de_la_vie.exe",
+      "program": "${workspaceFolder}\\bin\\jeu_de_la_vie.exe",
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,

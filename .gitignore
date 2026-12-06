@@ -1,5 +1,7 @@
 *.exe
 *.o
+*.res
+*.lnk
 *.log
 sauvegarde/
 *_out/

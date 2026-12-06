@@ -1,5 +1,4 @@
 #pragma once 
-#include <utility>
 #include <memory>
 #include "grille.h"
 #include "sauvegarde.h"
@@ -18,8 +17,6 @@ class Jeu
     unique_ptr<Afficheur> ptrAfficheur;
     
     public:
-    Jeu(int d, int i, int l, int h);
-
     Jeu(int delai, int nb_iterations, int lignes, int colonnes,
     const vector<vector<int>>& matrice, unique_ptr<Afficheur>afficheur,
     const string& nomFichier);

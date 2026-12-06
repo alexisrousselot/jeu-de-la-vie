@@ -6,12 +6,7 @@
 
 using namespace std;
 
-// _____________________| CONSTRUCTEURS |_____________________
-
-Sauvegarde::Sauvegarde():nom_dossier("sauvegarde")
-{
-    filesystem::create_directories(nom_dossier);
-}
+// _____________________| CONSTRUCTEUR |_____________________
 
 // nomFichierEntree : fichier de depart (ex: "jdv.txt")
 // le dossier cree est : jdv_out/AAAA-MM-JJ_HH-MM-SS  (un nouveau dossier a chaque execution)

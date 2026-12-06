@@ -17,11 +17,8 @@ class Grille
     
     public:
     //constructeur
-    Grille() = default;
-    Grille(int l,int h);
     Grille(int largeur, int hauteur, const vector<vector<int>>& matrice);
 
-    void motif();
     void evolution();
     vector<vector<int>> getMatrice();
     void inverserCellule(int x, int y);

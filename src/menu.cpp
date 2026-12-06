@@ -12,35 +12,7 @@
 
 using namespace std;
 
-// _____________________| AFFICHAGE & SAISIE DU MENU |_____________________
 
-int Menu::choisirMode()
-{
-    cout << "_________| mode de jeu |______ : " << endl;
-    cout << "1 > mode console" << endl;
-    cout << "2 > mode graphique" << endl;
-    cout << "3 > mode test unitaire" << endl;
-    cout << "[ 0 > pour quitter ]" << endl;
-
-    int mode = 0;
-
-    while (true)
-    {
-        cout << "choisissez le mode de jeu : ";
-        if (cin >> mode && (mode >= 0 && mode <= 3))
-        {
-            return mode; // Choix valide (0, 1, 2 ou 3)
-        }
-        if (cin.eof()) // au cas ou l'utilisateur ferme le programme avec ctrl+z
-        {
-            return -1;
-        }
-
-        cerr << "Erreur : option invalide, veuillez entrer 0, 1, 2 ou 3." << endl;
-        cin.clear();             // Débloque cin si des lettres ont été tapées
-        cin.ignore(10000, '\n'); // Vide le reste de la ligne incorrecte
-    }
-}
 
 // _____________________| LECTURE DU FICHIER SOURCE |_____________________
 
@@ -110,6 +82,35 @@ int Menu::demanderDelai()
         }
 
         cerr << "Erreur : veuillez entrer un delai entier positif ou nul." << endl;
+        cin.clear();             // Débloque cin si des lettres ont été tapées
+        cin.ignore(10000, '\n'); // Vide le reste de la ligne incorrecte
+    }
+}
+// _____________________| AFFICHAGE & SAISIE DU MENU |_____________________
+
+int Menu::choisirMode()
+{
+    cout << "_________| mode de jeu |______ : " << endl;
+    cout << "1 > mode console" << endl;
+    cout << "2 > mode graphique" << endl;
+    cout << "3 > mode test unitaire" << endl;
+    cout << "[ 0 > pour quitter ]" << endl;
+
+    int mode = 0;
+
+    while (true)
+    {
+        cout << "choisissez le mode de jeu : ";
+        if (cin >> mode && (mode >= 0 && mode <= 3))
+        {
+            return mode; // Choix valide (0, 1, 2 ou 3)
+        }
+        if (cin.eof()) // au cas ou l'utilisateur ferme le programme avec ctrl+z
+        {
+            return -1;
+        }
+
+        cerr << "Erreur : option invalide, veuillez entrer 0, 1, 2 ou 3." << endl;
         cin.clear();             // Débloque cin si des lettres ont été tapées
         cin.ignore(10000, '\n'); // Vide le reste de la ligne incorrecte
     }
